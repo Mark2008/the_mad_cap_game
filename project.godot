@@ -20,6 +20,10 @@ config/icon="uid://bv1o10o6maj61"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/svg-scale-fit/plugin.cfg")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
