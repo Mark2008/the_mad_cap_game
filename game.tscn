@@ -1,0 +1,90 @@
+[gd_scene format=4 uid="uid://bda06rj4lrypa"]
+
+[ext_resource type="Texture2D" uid="uid://c1hvvg3bnvpug" path="res://asset/logo_white.svg" id="1_feb5d"]
+[ext_resource type="Script" uid="uid://cclk5dab20uvp" path="res://game/cam.gd" id="2_7jktm"]
+[ext_resource type="Texture2D" uid="uid://b7wbr15nxakof" path="res://asset/tilemap.svg" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://dk555eqiru141" path="res://ally/suriken.tscn" id="3_7jktm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n4st5"]
+font_size = 20
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_33cqm"]
+texture = ExtResource("2_fc0e3")
+texture_region_size = Vector2i(100, 150)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -25)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -50, -50, -25, -50, 25, 0, 50, 50, 25, 50, -25)
+
+[sub_resource type="TileSet" id="TileSet_5kiuu"]
+tile_shape = 3
+tile_size = Vector2i(100, 100)
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_33cqm")
+
+[node name="Game" type="Node2D" unique_id=621575314]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1244039562]
+
+[node name="WaveLbl" type="Label" parent="CanvasLayer" unique_id=801269599]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 69.0
+offset_bottom = 33.0
+text = "Wave N"
+label_settings = SubResource("LabelSettings_n4st5")
+
+[node name="Logo" type="TextureRect" parent="CanvasLayer" unique_id=2144605775]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -87.0
+offset_right = 162.0
+offset_bottom = 63.0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_feb5d")
+
+[node name="CoinLbl" type="Label" parent="CanvasLayer" unique_id=714899545]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -132.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 52.0
+grow_horizontal = 0
+text = "coin: idkasdf"
+label_settings = SubResource("LabelSettings_n4st5")
+horizontal_alignment = 2
+
+[node name="ContinueBtn" type="Button" parent="CanvasLayer" unique_id=1253325770]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -54.0
+offset_top = -31.0
+offset_right = 54.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+text = "continue >>>"
+
+[node name="Cam" type="Camera2D" parent="." unique_id=656759514]
+script = ExtResource("2_7jktm")
+metadata/_custom_type_script = "uid://cclk5dab20uvp"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1512759918]
+y_sort_enabled = true
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAP//AAAAAAAAAAD+////AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAACAAAAAAAAAAAAAAACAP//AAAAAAAAAAACAP7/AAAAAAAAAAABAP7/AAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD8////AAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAABAP//AAAAAAAAAAABAAMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAD+/wIAAAAAAAAAAAD//wIAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_5kiuu")
+
+[node name="SurikenAlly" parent="." unique_id=1233459332 instance=ExtResource("3_7jktm")]
+position = Vector2(-69, 57)
+
+[node name="SurikenAlly2" parent="." unique_id=359874189 instance=ExtResource("3_7jktm")]
+position = Vector2(91, -2)

@@ -13,7 +13,7 @@ config_version=5
 config/name="the mad cap"
 run/main_scene="uid://bda06rj4lrypa"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="uid://bv1o10o6maj61"
+config/icon="uid://d0xcbigmhckxs"
 
 [display]
 
@@ -23,6 +23,17 @@ window/stretch/aspect="expand"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/svg-scale-fit/plugin.cfg")
+
+[file_customization]
+
+folder_colors={
+"res://ally/": "yellow",
+"res://asset/": "teal"
+}
+
+[layer_names]
+
+2d_physics/layer_2="Ground"
 
 [physics]
 
