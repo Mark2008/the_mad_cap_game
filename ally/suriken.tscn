@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dk555eqiru141"]
+
+[ext_resource type="Script" uid="uid://d20cke7qmxenx" path="res://ally/ally.gd" id="1_hcjqb"]
+[ext_resource type="Texture2D" uid="uid://c0wm80cxb3eib" path="res://asset/characters.svg" id="2_8b88c"]
+[ext_resource type="Script" uid="uid://b6uisn434b825" path="res://ally/drag_cmp.gd" id="3_v16q7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8b88c"]
+atlas = ExtResource("2_8b88c")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0ctre"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8b88c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ctre"]
+radius = 23.021729
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fxc4e"]
+
+[node name="SurikenAlly" type="Node2D" unique_id=1233459332]
+script = ExtResource("1_hcjqb")
+metadata/_custom_type_script = "uid://d20cke7qmxenx"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1046789558]
+position = Vector2(0, -19)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_0ctre")
+
+[node name="DragCmp" type="Area2D" parent="." unique_id=649243576]
+position = Vector2(0, -19)
+script = ExtResource("3_v16q7")
+metadata/_custom_type_script = "uid://b6uisn434b825"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DragCmp" unique_id=813202009]
+shape = SubResource("CircleShape2D_0ctre")
+
+[node name="FallCheckCmp" type="Area2D" parent="." unique_id=223535806]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallCheckCmp" unique_id=1368519949]
+shape = SubResource("CircleShape2D_fxc4e")
