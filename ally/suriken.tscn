@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://d20cke7qmxenx" path="res://ally/ally.gd" id="1_hcjqb"]
 [ext_resource type="Texture2D" uid="uid://c0wm80cxb3eib" path="res://asset/characters.svg" id="2_8b88c"]
+[ext_resource type="PackedScene" uid="uid://rt78ql41q4ms" path="res://misc/dotted_circle.tscn" id="3_pw1wq"]
 [ext_resource type="Script" uid="uid://b6uisn434b825" path="res://ally/drag_cmp.gd" id="3_v16q7"]
+[ext_resource type="Script" uid="uid://dl56uubdwag1m" path="res://ally/fall_check_cmp.gd" id="4_av4kf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8b88c"]
 atlas = ExtResource("2_8b88c")
@@ -38,15 +40,20 @@ position = Vector2(0, -19)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_0ctre")
 
-[node name="DragCmp" type="Area2D" parent="." unique_id=649243576]
+[node name="DottedCircle" parent="AnimatedSprite2D" unique_id=1077111392 instance=ExtResource("3_pw1wq")]
+
+[node name="DragCmp" type="Area2D" parent="." unique_id=649243576 node_paths=PackedStringArray("fall_check")]
 position = Vector2(0, -19)
 script = ExtResource("3_v16q7")
+fall_check = NodePath("../FallCheckCmp")
 metadata/_custom_type_script = "uid://b6uisn434b825"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DragCmp" unique_id=813202009]
 shape = SubResource("CircleShape2D_0ctre")
 
-[node name="FallCheckCmp" type="Area2D" parent="." unique_id=223535806]
+[node name="FallCheckCmp" type="Area2D" parent="." unique_id=1411750098]
+script = ExtResource("4_av4kf")
+metadata/_custom_type_script = "uid://dl56uubdwag1m"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallCheckCmp" unique_id=1368519949]
 shape = SubResource("CircleShape2D_fxc4e")
