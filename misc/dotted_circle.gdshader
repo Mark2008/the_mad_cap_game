@@ -1,13 +1,17 @@
 shader_type canvas_item;
 
 uniform float outline_thickness: hint_range(0.0, 8.0, 1.0) = 3.0;
+uniform float dot_line_len: hint_range(0.0, 2.0, 0.01) = 1.0;
+uniform int separation: hint_range(1, 10, 1) = 9;
+uniform float thickness: hint_range(0.0, 0.5, 0.01);
 
-bool is_in(vec2 uv) {
+bool is_in(vec2 uv, vec2 pixel_size) {
 	vec2 sh = uv - 0.5;
+	sh *= (1.0 + outline_thickness * 2.0 * pixel_size);
 	float dist = length(sh);
-	float ang = atan(sh.x, sh.y) + TIME / 1.5;
+	float ang = atan(sh.x, sh.y) + TIME * 1.2;
 
-	if ((0.45 <= dist && dist <= 0.5) && mod(ang * 9.0 / PI, 2) > 1.0) {
+	if ((0.5-thickness <= dist && dist <= 0.5) && mod(ang * float(separation) / PI, 2) < dot_line_len) {
 		return true;
 	} else {
 		return false;
@@ -16,7 +20,7 @@ bool is_in(vec2 uv) {
 
 void fragment() {
 	// circle
-	if (is_in(UV)) {
+	if (is_in(UV, TEXTURE_PIXEL_SIZE)) {
 		COLOR = vec4(1.0);
 	} else {
 		COLOR = vec4(0.0);
@@ -43,7 +47,7 @@ void fragment() {
 				};
 
 				for (int d=0; d<8; ++d) {
-					if (is_in(look_at_uv[d])) {
+					if (is_in(look_at_uv[d], TEXTURE_PIXEL_SIZE)) {
 						flag = true;
 						break;
 					}
@@ -52,12 +56,12 @@ void fragment() {
 			}
 			if (flag) break;
 		}
-		
+
 		if (flag) {
 			COLOR = vec4(vec3(0.0), 1.0);
 		}
 	}
-	
+
 	//if (COLOR.a == 1.0) {
 		//COLOR.rgb = vec3(0.0);
 	//}

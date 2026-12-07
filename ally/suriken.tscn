@@ -35,12 +35,14 @@ radius = 23.021729
 script = ExtResource("1_hcjqb")
 metadata/_custom_type_script = "uid://d20cke7qmxenx"
 
+[node name="DottedCircle" parent="." unique_id=1077111392 instance=ExtResource("3_pw1wq")]
+position = Vector2(1, 3)
+scale = Vector2(0.44548234, 0.1612346)
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1046789558]
 position = Vector2(0, -19)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_0ctre")
-
-[node name="DottedCircle" parent="AnimatedSprite2D" unique_id=1077111392 instance=ExtResource("3_pw1wq")]
 
 [node name="DragCmp" type="Area2D" parent="." unique_id=649243576 node_paths=PackedStringArray("fall_check")]
 position = Vector2(0, -19)
