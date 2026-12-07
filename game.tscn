@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c1hvvg3bnvpug" path="res://asset/logo_white.svg" id="1_feb5d"]
 [ext_resource type="Script" uid="uid://cclk5dab20uvp" path="res://game/cam.gd" id="2_7jktm"]
 [ext_resource type="Texture2D" uid="uid://b7wbr15nxakof" path="res://asset/tilemap.svg" id="2_fc0e3"]
-[ext_resource type="PackedScene" uid="uid://dk555eqiru141" path="res://ally/suriken.tscn" id="3_7jktm"]
+[ext_resource type="PackedScene" uid="uid://dk555eqiru141" path="res://ally/suriken/suriken.tscn" id="3_7jktm"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_n4st5"]
 font_size = 20
@@ -84,7 +84,9 @@ tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAA
 tile_set = SubResource("TileSet_5kiuu")
 
 [node name="SurikenAlly" parent="." unique_id=1233459332 instance=ExtResource("3_7jktm")]
-position = Vector2(-69, 57)
+position = Vector2(-68, 53)
+scale = Vector2(0.5, 0.5)
 
-[node name="SurikenAlly2" parent="." unique_id=359874189 instance=ExtResource("3_7jktm")]
-position = Vector2(91, -2)
+[node name="SurikenAlly2" parent="." unique_id=1864658381 instance=ExtResource("3_7jktm")]
+position = Vector2(10, 0)
+scale = Vector2(0.5, 0.5)

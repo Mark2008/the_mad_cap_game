@@ -1,0 +1,257 @@
+[gd_scene format=3 uid="uid://dk555eqiru141"]
+
+[ext_resource type="Script" uid="uid://b3tewfvqv8t6h" path="res://ally/suriken/suriken.gd" id="1_6fc6o"]
+[ext_resource type="Texture2D" uid="uid://c0wm80cxb3eib" path="res://asset/characters.svg" id="2_8b88c"]
+[ext_resource type="PackedScene" uid="uid://rt78ql41q4ms" path="res://misc/dotted_circle.tscn" id="3_pw1wq"]
+[ext_resource type="Script" uid="uid://b6uisn434b825" path="res://ally/drag_cmp.gd" id="3_v16q7"]
+[ext_resource type="Script" uid="uid://dl56uubdwag1m" path="res://ally/fall_check_cmp.gd" id="4_av4kf"]
+[ext_resource type="Script" uid="uid://divqjgdhvhj0e" path="res://ally/suriken/animation_tree.gd" id="6_gkn4t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8b88c"]
+atlas = ExtResource("2_8b88c")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0ctre"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8b88c")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ctre"]
+radius = 23.021729
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fxc4e"]
+
+[sub_resource type="Animation" id="Animation_pw1wq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -19)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:skew")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ejygj"]
+resource_name = "default"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -19)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:skew")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_p0fs8"]
+resource_name = "holdup"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1.9999998, -33)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.27122137]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:skew")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-0.27227136, 0.27401668]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_84nil"]
+_data = {
+&"RESET": SubResource("Animation_pw1wq"),
+&"default": SubResource("Animation_ejygj"),
+&"holdup": SubResource("Animation_p0fs8")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_frdsw"]
+animation = &"holdup"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o6p64"]
+animation = &"default"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_2wssf"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gkn4t"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0ctre"]
+graph_offset = Vector2(-71.75488, -19.32837)
+nodes/output/position = Vector2(520, 160)
+nodes/Blend2/node = SubResource("AnimationNodeBlend2_2wssf")
+nodes/Blend2/position = Vector2(121.46517, 177.04572)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_o6p64")
+nodes/Animation/position = Vector2(-200, 120)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_frdsw")
+"nodes/Animation 2/position" = Vector2(-192.38321, 320.81015)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_gkn4t")
+nodes/TimeScale/position = Vector2(300, 260)
+node_connections = [&"output", 0, &"TimeScale", &"Blend2", 0, &"Animation", &"Blend2", 1, &"Animation 2", &"TimeScale", 0, &"Blend2"]
+
+[node name="SurikenAlly" type="Node2D" unique_id=1233459332]
+script = ExtResource("1_6fc6o")
+metadata/_custom_type_script = "uid://d20cke7qmxenx"
+
+[node name="DottedCircle" parent="." unique_id=1077111392 instance=ExtResource("3_pw1wq")]
+position = Vector2(1, 3)
+scale = Vector2(0.44548234, 0.1612346)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1046789558]
+position = Vector2(0, -19)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_0ctre")
+
+[node name="DragCmp" type="Area2D" parent="." unique_id=649243576 node_paths=PackedStringArray("fall_check")]
+position = Vector2(0, -19)
+script = ExtResource("3_v16q7")
+fall_check = NodePath("../FallCheckCmp")
+metadata/_custom_type_script = "uid://b6uisn434b825"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DragCmp" unique_id=813202009]
+shape = SubResource("CircleShape2D_0ctre")
+
+[node name="FallCheckCmp" type="Area2D" parent="." unique_id=1411750098]
+script = ExtResource("4_av4kf")
+metadata/_custom_type_script = "uid://dl56uubdwag1m"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallCheckCmp" unique_id=1368519949]
+shape = SubResource("CircleShape2D_fxc4e")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1196832574]
+libraries/ = SubResource("AnimationLibrary_84nil")
+speed_scale = 1.799
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=562324216]
+tree_root = SubResource("AnimationNodeBlendTree_0ctre")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Blend2/blend_amount = 1.0
+parameters/TimeScale/scale = 2.0
+script = ExtResource("6_gkn4t")
