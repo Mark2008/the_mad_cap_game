@@ -4,7 +4,6 @@ var hold_target := 0.0
 
 func start_hold():
 	hold_target = 1.0
-	print('start hold')
 
 func end_hold():
 	hold_target = 0.0

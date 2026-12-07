@@ -26,7 +26,6 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int):
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if not dragging and event.pressed:
 				drag_start.emit()
-				print('시그널보내 시그널보내 찌릿!!찌릿!!ㅊㅊ저리다..')
 
 			if dragging and not event.pressed:
 				drag_end.emit()
