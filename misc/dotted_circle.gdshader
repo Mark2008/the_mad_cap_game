@@ -21,45 +21,47 @@ bool is_in(vec2 uv, vec2 pixel_size) {
 void fragment() {
 	// circle
 	if (is_in(UV, TEXTURE_PIXEL_SIZE)) {
-		COLOR = vec4(1.0);
+		COLOR.rgb = vec3(1.0);
 	} else {
-		COLOR = vec4(0.0);
+	    bool flag = false;
+        for (float y=outline_thickness; y>0.0; --y) {
+            for (float x=0.0; x<=y; ++x) {
+                if (length(vec2(x,y)) > outline_thickness) {
+                	break;
+                }
+
+                vec2 look_at_uv[8] = {
+                	UV + vec2(x, y) * TEXTURE_PIXEL_SIZE,
+                	UV + vec2(-x, y) * TEXTURE_PIXEL_SIZE,
+                	UV + vec2(x, -y) * TEXTURE_PIXEL_SIZE,
+                	UV + vec2(-x, -y) * TEXTURE_PIXEL_SIZE,
+                	UV + vec2(y, x) * TEXTURE_PIXEL_SIZE,
+                	UV + vec2(-y, x) * TEXTURE_PIXEL_SIZE,
+                	UV + vec2(y, -x) * TEXTURE_PIXEL_SIZE,
+                	UV + vec2(-y, -x) * TEXTURE_PIXEL_SIZE
+                };
+
+                for (int d=0; d<8; ++d) {
+                	if (is_in(look_at_uv[d], TEXTURE_PIXEL_SIZE)) {
+                		flag = true;
+                		break;
+                	}
+                }
+                if (flag) break;
+            }
+            if (flag) break;
+        }
+
+        if (flag) {
+            COLOR.rgb = vec3(0.0);
+        } else {
+            COLOR.a = 0.0;
+        }
 	}
 
 	// outline
 	if (COLOR.a == 0.0) {
-	    bool flag = false;
-		for (float y=outline_thickness; y>0.0; --y) {
-			for (float x=0.0; x<=y; ++x) {
-				if (length(vec2(x,y)) > outline_thickness) {
-					break;
-				}
 
-				vec2 look_at_uv[8] = {
-					UV + vec2(x, y) * TEXTURE_PIXEL_SIZE,
-					UV + vec2(-x, y) * TEXTURE_PIXEL_SIZE,
-					UV + vec2(x, -y) * TEXTURE_PIXEL_SIZE,
-					UV + vec2(-x, -y) * TEXTURE_PIXEL_SIZE,
-					UV + vec2(y, x) * TEXTURE_PIXEL_SIZE,
-					UV + vec2(-y, x) * TEXTURE_PIXEL_SIZE,
-					UV + vec2(y, -x) * TEXTURE_PIXEL_SIZE,
-					UV + vec2(-y, -x) * TEXTURE_PIXEL_SIZE
-				};
-
-				for (int d=0; d<8; ++d) {
-					if (is_in(look_at_uv[d], TEXTURE_PIXEL_SIZE)) {
-						flag = true;
-						break;
-					}
-				}
-				if (flag) break;
-			}
-			if (flag) break;
-		}
-
-		if (flag) {
-			COLOR = vec4(vec3(0.0), 1.0);
-		}
 	}
 
 	//if (COLOR.a == 1.0) {
