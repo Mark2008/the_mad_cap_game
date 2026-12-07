@@ -11,7 +11,8 @@ shader_parameter/dot_line_len = 1.33999997004832
 shader_parameter/separation = 7
 shader_parameter/thickness = 0.10999999754128
 
-[node name="DottedCircle" type="Sprite2D" unique_id=1077111392]
+[node name="DottedCircle" type="Sprite2D" unique_id=1701192853]
 material = SubResource("ShaderMaterial_0ctre")
 texture = ExtResource("2_pnmff")
 script = ExtResource("3_pnmff")
+metadata/_custom_type_script = "uid://b7gv3b078p6yj"

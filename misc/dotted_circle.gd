@@ -1,4 +1,5 @@
 extends Sprite2D
+class_name DottedCircle
 
 var alpha_target := 0.0
 var global_pos_thing := Vector2.ZERO
@@ -14,3 +15,6 @@ func _ready():
 
 func _process(_d):
 	modulate.a += (alpha_target - modulate.a) / 4
+
+func set_global_pos_thing(v: Vector2):
+	global_pos_thing = v

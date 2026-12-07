@@ -78,6 +78,7 @@ script = ExtResource("2_7jktm")
 metadata/_custom_type_script = "uid://cclk5dab20uvp"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1512759918]
+z_index = -5
 y_sort_enabled = true
 scale = Vector2(0.5, 0.5)
 tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAP//AAAAAAAAAAD+////AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAACAAAAAAAAAAAAAAACAP//AAAAAAAAAAACAP7/AAAAAAAAAAABAP7/AAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD8////AAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAABAP//AAAAAAAAAAABAAMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAD+/wIAAAAAAAAAAAD//wIAAAAAAAAAAAA=")
@@ -85,8 +86,6 @@ tile_set = SubResource("TileSet_5kiuu")
 
 [node name="SurikenAlly" parent="." unique_id=1233459332 instance=ExtResource("3_7jktm")]
 position = Vector2(-68, 53)
-scale = Vector2(0.5, 0.5)
 
-[node name="SurikenAlly2" parent="." unique_id=1864658381 instance=ExtResource("3_7jktm")]
-position = Vector2(10, 0)
-scale = Vector2(0.5, 0.5)
+[node name="SurikenAlly2" parent="." unique_id=1335718054 instance=ExtResource("3_7jktm")]
+position = Vector2(2, 24)
