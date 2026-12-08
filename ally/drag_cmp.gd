@@ -5,7 +5,6 @@ class_name DragCmp
 signal drag_start
 signal drag_end
 
-@export var fall_check: FallCheckCmp
 
 var dragging := false
 var shift := Vector2.ZERO
@@ -13,7 +12,6 @@ var shift := Vector2.ZERO
 var last_on_floor_pos := Vector2.ZERO
 
 func _ready() -> void:
-	assert(fall_check)
 	input_event.connect(_on_input_event)
 
 func _process(delta: float) -> void:
