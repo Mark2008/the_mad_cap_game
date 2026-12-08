@@ -202,7 +202,7 @@ animation = &"default"
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gkn4t"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0ctre"]
-graph_offset = Vector2(-41.636383, -27.818207)
+graph_offset = Vector2(-69.768616, -58.661163)
 nodes/output/position = Vector2(520, 160)
 nodes/Blend2/node = SubResource("AnimationNodeBlend2_2wssf")
 nodes/Blend2/position = Vector2(121.46517, 177.04572)
@@ -243,7 +243,7 @@ speed_scale = 1.799
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=562324216]
 tree_root = SubResource("AnimationNodeBlendTree_0ctre")
 anim_player = NodePath("../AnimationPlayer")
-parameters/Blend2/blend_amount = 1.0
+parameters/Blend2/blend_amount = 0.0
 parameters/TimeScale/scale = 3.0
 script = ExtResource("6_gkn4t")
 
