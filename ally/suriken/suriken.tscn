@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b3tewfvqv8t6h" path="res://ally/suriken/suriken.gd" id="1_6fc6o"]
 [ext_resource type="Texture2D" uid="uid://c0wm80cxb3eib" path="res://asset/characters.svg" id="2_8b88c"]
-[ext_resource type="Script" uid="uid://b0gca6mxrgld8" path="res://ally/suriken/dot_locate_cmp.gd" id="2_357b3"]
 [ext_resource type="PackedScene" uid="uid://rt78ql41q4ms" path="res://misc/dotted_circle.tscn" id="3_pw1wq"]
 [ext_resource type="Script" uid="uid://b6uisn434b825" path="res://ally/drag_cmp.gd" id="3_v16q7"]
+[ext_resource type="Script" uid="uid://blcxnk1vucsea" path="res://misc/target_follow.gd" id="6_357b3"]
 [ext_resource type="Script" uid="uid://divqjgdhvhj0e" path="res://ally/suriken/animation_tree.gd" id="6_gkn4t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8b88c"]
@@ -93,7 +93,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, -19)]
+"values": [Vector2(-1, -18)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -202,7 +202,7 @@ animation = &"default"
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gkn4t"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0ctre"]
-graph_offset = Vector2(-71.75488, -19.32837)
+graph_offset = Vector2(-41.636383, -27.818207)
 nodes/output/position = Vector2(520, 160)
 nodes/Blend2/node = SubResource("AnimationNodeBlend2_2wssf")
 nodes/Blend2/position = Vector2(121.46517, 177.04572)
@@ -218,24 +218,19 @@ node_connections = [&"output", 0, &"TimeScale", &"Blend2", 0, &"Animation", &"Bl
 script = ExtResource("1_6fc6o")
 metadata/_custom_type_script = "uid://d20cke7qmxenx"
 
-[node name="DotLocateCmp" type="Node" parent="." unique_id=18638482]
-script = ExtResource("2_357b3")
-
 [node name="DottedCircle" parent="." unique_id=1077111392 instance=ExtResource("3_pw1wq")]
-top_level = true
 z_index = -1
-position = Vector2(1, 3)
-scale = Vector2(0.44548234, 0.1612346)
+scale = Vector2(0.32563612, 0.3277523)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1046789558]
 position = Vector2(0, -19)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_0ctre")
 
-[node name="DragCmp" type="Area2D" parent="." unique_id=649243576 node_paths=PackedStringArray("fall_check")]
+[node name="DragCmp" type="Area2D" parent="." unique_id=649243576 node_paths=PackedStringArray("target_follow")]
 position = Vector2(0, -19)
 script = ExtResource("3_v16q7")
-fall_check = NodePath("")
+target_follow = NodePath("../Target")
 metadata/_custom_type_script = "uid://b6uisn434b825"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DragCmp" unique_id=813202009]
@@ -249,5 +244,9 @@ speed_scale = 1.799
 tree_root = SubResource("AnimationNodeBlendTree_0ctre")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Blend2/blend_amount = 1.0
-parameters/TimeScale/scale = 2.0
+parameters/TimeScale/scale = 3.0
 script = ExtResource("6_gkn4t")
+
+[node name="Target" type="Marker2D" parent="." unique_id=1610671107]
+script = ExtResource("6_357b3")
+metadata/_custom_type_script = "uid://blcxnk1vucsea"
