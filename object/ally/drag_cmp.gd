@@ -16,6 +16,8 @@ var shift := Vector2.ZERO
 var mouse_in := false
 
 func _ready() -> void:
+	assert(target_follow)
+
 	# 병리적;;
 	mouse_entered.connect(func(): mouse_in = true)
 	mouse_exited.connect(func(): mouse_in = false)

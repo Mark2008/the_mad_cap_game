@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://b7wbr15nxakof" path="res://asset/tilemap.svg" id="2_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://dk555eqiru141" path="res://object/ally/suriken/suriken.tscn" id="3_7jktm"]
 [ext_resource type="Script" uid="uid://t3djpyq3irib" path="res://field/field.gd" id="4_7jktm"]
-[ext_resource type="PackedScene" uid="uid://dxg5dp7ewpbsb" path="res://asset/topnii.glb" id="8_j5wjh"]
+[ext_resource type="PackedScene" uid="uid://blrlss7qu4n07" path="res://object/topnii/topnii.tscn" id="6_ryrav"]
+[ext_resource type="Script" uid="uid://b6uisn434b825" path="res://object/ally/drag_cmp.gd" id="7_eow3j"]
+[ext_resource type="Script" uid="uid://blcxnk1vucsea" path="res://misc/target_follow.gd" id="8_j5wjh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_n4st5"]
 font_size = 20
@@ -26,6 +28,9 @@ sources/0 = SubResource("TileSetAtlasSource_33cqm")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_0ctre"]
 viewport_path = NodePath("Topnii/SubViewport")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ctre"]
+radius = 48.83646
 
 [node name="Game" type="Node2D" unique_id=621575314]
 
@@ -103,21 +108,33 @@ tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAA
 tile_set = SubResource("TileSet_5kiuu")
 
 [node name="Topnii" type="Node2D" parent="." unique_id=850382989]
-position = Vector2(120, -106)
+position = Vector2(101, -84)
 
 [node name="SubViewport" type="SubViewport" parent="Topnii" unique_id=362053119]
+transparent_bg = true
 
 [node name="Node3D" type="Node3D" parent="Topnii/SubViewport" unique_id=1691143272]
-
-[node name="topnii" parent="Topnii/SubViewport/Node3D" unique_id=361088143 instance=ExtResource("8_j5wjh")]
-transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, -1, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Topnii/SubViewport/Node3D" unique_id=1994510811]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 2, 2)
 projection = 1
-size = 2.98
+size = 3.97
+
+[node name="topnii" parent="Topnii/SubViewport/Node3D" unique_id=361088143 instance=ExtResource("6_ryrav")]
 
 [node name="View" type="Sprite2D" parent="Topnii" unique_id=2120280135]
-position = Vector2(75, 88)
-scale = Vector2(0.19140625, 0.19140625)
+scale = Vector2(0.27147803, 0.27147803)
 texture = SubResource("ViewportTexture_0ctre")
+
+[node name="DragCmp" type="Area2D" parent="Topnii" unique_id=642080522 node_paths=PackedStringArray("target_follow")]
+script = ExtResource("7_eow3j")
+target_follow = NodePath("../TargetFollow")
+metadata/_custom_type_script = "uid://b6uisn434b825"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Topnii/DragCmp" unique_id=1270432304]
+shape = SubResource("CircleShape2D_0ctre")
+
+[node name="TargetFollow" type="Marker2D" parent="Topnii" unique_id=1210588800]
+position = Vector2(-101, 84)
+script = ExtResource("8_j5wjh")
+metadata/_custom_type_script = "uid://blcxnk1vucsea"
