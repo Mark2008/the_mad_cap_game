@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dk555eqiru141"]
 
-[ext_resource type="Script" uid="uid://b3tewfvqv8t6h" path="res://ally/suriken/suriken.gd" id="1_6fc6o"]
+[ext_resource type="Script" uid="uid://b3tewfvqv8t6h" path="res://object/ally/suriken/suriken.gd" id="1_6fc6o"]
 [ext_resource type="Texture2D" uid="uid://c0wm80cxb3eib" path="res://asset/characters.svg" id="2_8b88c"]
 [ext_resource type="PackedScene" uid="uid://rt78ql41q4ms" path="res://misc/dotted_circle.tscn" id="3_pw1wq"]
-[ext_resource type="Script" uid="uid://b6uisn434b825" path="res://ally/drag_cmp.gd" id="3_v16q7"]
+[ext_resource type="Script" uid="uid://b6uisn434b825" path="res://object/ally/drag_cmp.gd" id="3_v16q7"]
 [ext_resource type="Script" uid="uid://blcxnk1vucsea" path="res://misc/target_follow.gd" id="6_357b3"]
-[ext_resource type="Script" uid="uid://divqjgdhvhj0e" path="res://ally/suriken/animation_tree.gd" id="6_gkn4t"]
+[ext_resource type="Script" uid="uid://divqjgdhvhj0e" path="res://object/ally/suriken/animation_tree.gd" id="6_gkn4t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8b88c"]
 atlas = ExtResource("2_8b88c")

@@ -27,8 +27,8 @@ enabled=PackedStringArray("res://addons/auto-ref/plugin.cfg", "res://addons/svg-
 [file_customization]
 
 folder_colors={
-"res://ally/": "yellow",
-"res://asset/": "teal"
+"res://asset/": "teal",
+"res://object/": "yellow"
 }
 
 [input]
