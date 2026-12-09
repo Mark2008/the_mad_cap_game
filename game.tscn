@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://t3djpyq3irib" path="res://field/field.gd" id="4_7jktm"]
 [ext_resource type="PackedScene" uid="uid://bldt2v4e8553m" path="res://asset/topnii.blend" id="6_j5wjh"]
 [ext_resource type="Script" uid="uid://b6uisn434b825" path="res://object/ally/drag_cmp.gd" id="7_eow3j"]
-[ext_resource type="PackedScene" uid="uid://t53arj3y5xaf" path="res://asset/topnii_contour.blend" id="7_vef74"]
 [ext_resource type="Shader" uid="uid://dfnyhk8l72dkl" path="res://object/topnii/3d_outline.gdshader" id="8_hve3p"]
 [ext_resource type="Script" uid="uid://blcxnk1vucsea" path="res://misc/target_follow.gd" id="8_j5wjh"]
 
@@ -133,9 +132,6 @@ projection = 1
 size = 3.97
 
 [node name="topnii" parent="Topnii/SubViewport/Node3D" unique_id=268434645 instance=ExtResource("6_j5wjh")]
-
-[node name="topnii_contour" parent="Topnii/SubViewport/Node3D" unique_id=2010155193 instance=ExtResource("7_vef74")]
-visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Topnii/SubViewport/Node3D" unique_id=202452230]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)

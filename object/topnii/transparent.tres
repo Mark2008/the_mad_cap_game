@@ -1,7 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://bbc43ropr4uan"]
-
-[ext_resource type="Shader" uid="uid://ctxvqlpnkvakv" path="res://object/topnii/transparent.gdshader" id="1_ydhxx"]
-
-[resource]
-render_priority = 0
-shader = ExtResource("1_ydhxx")
