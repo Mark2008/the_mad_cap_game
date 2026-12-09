@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://bldt2v4e8553m" path="res://asset/topnii.blend" id="1_3ybdx"]
 [ext_resource type="Script" uid="uid://b1fdnlaetek68" path="res://object/topnii/topnii.gd" id="1_ldewx"]
 [ext_resource type="Shader" uid="uid://dfnyhk8l72dkl" path="res://object/topnii/3d_outline.gdshader" id="2_ldewx"]
-[ext_resource type="Script" uid="uid://b6uisn434b825" path="res://object/ally/drag_cmp.gd" id="3_hwdh2"]
 [ext_resource type="Script" uid="uid://blcxnk1vucsea" path="res://misc/target_follow.gd" id="4_d2dpk"]
+[ext_resource type="Script" uid="uid://beqblbrohqk4p" path="res://object/topnii/drag_cmp_topnii.gd" id="4_hwdh2"]
 [ext_resource type="FontFile" uid="uid://dvf2upidadgf3" path="res://asset/font/Montserrat-Black.ttf" id="6_hwdh2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fxc4e"]
@@ -342,7 +342,7 @@ scale = Vector2(0.27147803, 0.27147803)
 texture = SubResource("ViewportTexture_0ctre")
 
 [node name="DragCmp" type="Area2D" parent="." unique_id=763146233 node_paths=PackedStringArray("target_follow")]
-script = ExtResource("3_hwdh2")
+script = ExtResource("4_hwdh2")
 target_follow = NodePath("../TargetFollow")
 metadata/_custom_type_script = "uid://b6uisn434b825"
 

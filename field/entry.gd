@@ -1,3 +1,3 @@
 class_name FieldEntry
 
-var node := Node2D
+var node: Node2D

@@ -13,6 +13,9 @@ font_size = 20
 
 [node name="Game" type="Node2D" unique_id=621575314]
 
+[node name="Field" parent="." unique_id=281622543 instance=ExtResource("5_ryrav")]
+unique_name_in_owner = true
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1244039562]
 
 [node name="WaveLbl" type="Label" parent="CanvasLayer" unique_id=801269599]
@@ -59,9 +62,6 @@ position = Vector2(-68, 53)
 
 [node name="SurikenAlly2" parent="." unique_id=1335718054 instance=ExtResource("3_7jktm")]
 position = Vector2(2, 24)
-
-[node name="Field" parent="." unique_id=281622543 instance=ExtResource("5_ryrav")]
-unique_name_in_owner = true
 
 [node name="Topnii" parent="." unique_id=1419189523 instance=ExtResource("7_eow3j")]
 position = Vector2(101, -84)

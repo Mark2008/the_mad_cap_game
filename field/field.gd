@@ -20,10 +20,13 @@ func new_entry(c: Vector2i, entry: FieldEntry) -> bool:
 	if is_occupied(c):
 		return false
 	data[c] = entry
+	occupy_hint_lyr.set_cell(c, 1, Vector2i(0, 0))
+
 	return true
 
 func pop_entry(c: Vector2i) -> bool:
 	if is_occupied(c):
+		occupy_hint_lyr.erase_cell(c)
 		data.erase(c)
 		return true
 	return false
@@ -34,6 +37,7 @@ func move_entry(from: Vector2i, to: Vector2i) -> bool:
 
 	var e := get_entry(from)
 	new_entry(to, e)
+	pop_entry(from)
 	return true
 
 
@@ -50,3 +54,18 @@ func get_tile_size() -> Vector2i:
 func snap(v: Vector2) -> Vector2:
 	var s := global_to_offset(v)
 	return offset_to_global(s)
+
+static func offset_to_axial(v: Vector2i) -> Vector2i:
+	return Vector2i(
+		v.x - floori(float(v.y) / 2.0),
+		v.y
+	)
+
+static func axial_to_offset(v: Vector2i) -> Vector2i:
+	return Vector2i(
+		v.x + floori(float(v.y) / 2.0),
+		v.y
+	)
+
+static func axial_dist(v: Vector2i) -> int:
+	return max(abs(v.x), abs(v.y), abs(v.x + v.y))

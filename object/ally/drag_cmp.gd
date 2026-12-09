@@ -15,27 +15,59 @@ var shift := Vector2.ZERO
 
 var mouse_in := false
 
+var last_off := Vector2i.ZERO
+
 func _ready() -> void:
 	assert(target_follow)
+
+	ready_field()
 
 	# 병리적;;
 	mouse_entered.connect(func(): mouse_in = true)
 	mouse_exited.connect(func(): mouse_in = false)
 
+func ready_field():
+	## override this
+	last_off = field.global_to_offset(_gg())
+	_gg_s(field.offset_to_global(last_off))
+
+	var e := FieldEntry.new()
+	e.node = get_parent() as Node2D
+	field.new_entry(last_off, e)
+
+
 func _process(delta: float) -> void:
 	if dragging:
 		var v := get_global_mouse_position() + shift
-		var snap := field.snap(v)
-		target_follow.global_position = snap
+		var off := field.global_to_offset(v)
+		if not check_occupied(off):
+			target_follow.global_position = field.offset_to_global(off)
+			move_entry(off)
+			last_off = off
 
 	if Input.is_action_just_pressed("MLB") and mouse_in:
 		drag_start.emit()
 		dragging = true
-		shift = (get_parent() as Node2D).global_position - get_global_mouse_position()
+		shift = _gg() - get_global_mouse_position()
 
 	if Input.is_action_just_released("MLB"):
 		drag_end.emit()
 		dragging = false
 
+func check_occupied(off: Vector2i) -> bool:
+	## override this
+	return field.is_occupied(off)
+
+func move_entry(off: Vector2i):
+	## override this
+	field.move_entry(last_off, off)
+
+
 func get_target_pos() -> Vector2:
 	return get_global_mouse_position() + shift
+
+func _gg() -> Vector2:
+	return (get_parent() as Node2D).global_position
+
+func _gg_s(v: Vector2):
+	(get_parent() as Node2D).global_position = v

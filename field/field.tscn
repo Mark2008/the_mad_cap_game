@@ -84,7 +84,7 @@ nodes/Animation/node = SubResource("AnimationNodeAnimation_lc2xo")
 nodes/Animation/position = Vector2(2.1160555, 342.5842)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
-[node name="Field" type="Node2D" unique_id=281622543]
+[node name="Field" type="Node2D" unique_id=205835155]
 z_index = -10
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_esrug")

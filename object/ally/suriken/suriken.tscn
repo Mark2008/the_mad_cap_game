@@ -202,7 +202,6 @@ animation = &"default"
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gkn4t"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0ctre"]
-graph_offset = Vector2(-69.768616, -58.661163)
 nodes/output/position = Vector2(520, 160)
 nodes/Blend2/node = SubResource("AnimationNodeBlend2_2wssf")
 nodes/Blend2/position = Vector2(121.46517, 177.04572)
