@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://t3djpyq3irib" path="res://field/field.gd" id="1_esrug"]
 [ext_resource type="Texture2D" uid="uid://b7wbr15nxakof" path="res://asset/field/tilemap.svg" id="2_qlkjr"]
 [ext_resource type="Texture2D" uid="uid://bn627mdpf0udr" path="res://asset/field/ghost_hint.svg" id="3_2k2t5"]
+[ext_resource type="Script" uid="uid://dgpjqlansueas" path="res://field/infinite_scroller.gd" id="3_qlkjr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_33cqm"]
 texture = ExtResource("2_qlkjr")
@@ -110,3 +111,7 @@ tree_root = SubResource("AnimationNodeBlendTree_0ctre")
 anim_player = NodePath("../AnimationPlayer")
 parameters/Blend2/blend_amount = 0.0
 parameters/TimeScale/scale = 2.0
+
+[node name="FieldInfiniteScroller" type="Node" parent="." unique_id=1890305894]
+script = ExtResource("3_qlkjr")
+metadata/_custom_type_script = "uid://dgpjqlansueas"

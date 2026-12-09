@@ -94,7 +94,7 @@ func _fill_ground(v1: Vector2i, v2: Vector2i):
 		for j in range(mx, Mx + 1):
 			var off := Vector2i(j, i)
 			ground_lyr.set_cell(off, 0, Vector2i(_gen_ground(offset_to_axial(off)), 0))
-			print(_gen_ground(offset_to_axial(off)))
+
 # SRP is gone
 func _gen_ground(v: Vector2i) -> int:
 	var a := v.x - v.y

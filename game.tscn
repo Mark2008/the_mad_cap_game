@@ -13,6 +13,11 @@ font_size = 20
 
 [node name="Game" type="Node2D" unique_id=621575314]
 
+[node name="Cam" type="Camera2D" parent="." unique_id=656759514]
+unique_name_in_owner = true
+script = ExtResource("2_7jktm")
+metadata/_custom_type_script = "uid://cclk5dab20uvp"
+
 [node name="Field" parent="." unique_id=281622543 instance=ExtResource("5_ryrav")]
 unique_name_in_owner = true
 
@@ -52,16 +57,10 @@ text = "coin: idkasdf"
 label_settings = SubResource("LabelSettings_n4st5")
 horizontal_alignment = 2
 
-[node name="Cam" type="Camera2D" parent="." unique_id=656759514]
-unique_name_in_owner = true
-script = ExtResource("2_7jktm")
-metadata/_custom_type_script = "uid://cclk5dab20uvp"
-
 [node name="SurikenAlly" parent="." unique_id=1233459332 instance=ExtResource("3_7jktm")]
-position = Vector2(-68, 53)
+position = Vector2(-96, 22)
 
 [node name="SurikenAlly2" parent="." unique_id=1335718054 instance=ExtResource("3_7jktm")]
-position = Vector2(2, 24)
+position = Vector2(79, -36)
 
 [node name="Topnii" parent="." unique_id=1419189523 instance=ExtResource("7_eow3j")]
-position = Vector2(101, -84)
