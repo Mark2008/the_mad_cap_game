@@ -45,14 +45,17 @@ func _process(delta: float) -> void:
 			move_entry(off)
 			last_off = off
 
-	if Input.is_action_just_pressed("MLB") and mouse_in:
-		drag_start.emit()
-		dragging = true
-		shift = _gg() - get_global_mouse_position()
+	# if Input.is_action_just_pressed("MLB") and mouse_in:
+	# 	drag_start_f()
 
 	if Input.is_action_just_released("MLB"):
 		drag_end.emit()
 		dragging = false
+
+func drag_start_f():
+	dragging = true
+	drag_start.emit()
+	shift = _gg() - get_global_mouse_position()
 
 func check_occupied(off: Vector2i) -> bool:
 	## override this

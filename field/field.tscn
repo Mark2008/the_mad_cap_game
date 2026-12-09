@@ -9,7 +9,7 @@ texture = ExtResource("2_qlkjr")
 texture_region_size = Vector2i(100, 150)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, -25)
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5555573, -5.5555573, -5.5555573, 5.5555534, 5.5555534, 5.5555534, 5.5555534, -5.5555573)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -50, -50, -25, -50, 25, 0, 50, 50, 25, 50, -25)
 
 [sub_resource type="TileSet" id="TileSet_5kiuu"]
 tile_shape = 3

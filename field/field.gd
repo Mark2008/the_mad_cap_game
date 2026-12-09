@@ -8,12 +8,23 @@ class_name Field
 
 var data: Dictionary[Vector2i, FieldEntry] = {}
 
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("MLB"):
+		var off := global_to_offset(get_global_mouse_position())
+		var e := get_entry(off)
+		if e:
+			for c in e.node.get_children():
+				if is_instance_of(c, DragCmp):
+					(c as DragCmp).drag_start_f()
+
 
 # tile internal data operation
 func is_occupied(c: Vector2i) -> bool:
 	return data.has(c)
 
 func get_entry(c: Vector2i) -> FieldEntry:
+	if not data.has(c):
+		return null
 	return data[c]
 
 func new_entry(c: Vector2i, entry: FieldEntry) -> bool:
