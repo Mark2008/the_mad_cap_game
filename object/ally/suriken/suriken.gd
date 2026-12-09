@@ -4,8 +4,6 @@ extends Ally
 @onready var drag_cmp: DragCmp = $DragCmp
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var dotted_circle: DottedCircle = $DottedCircle
-@onready var dot_locate: DotLocateCmp = $DotLocateCmp
-# @onready var fall_check: FallCheckCmp = $FallCheckCmp
 
 func _ready() -> void:
 	drag_cmp.drag_start.connect(animation_tree.start_hold)
