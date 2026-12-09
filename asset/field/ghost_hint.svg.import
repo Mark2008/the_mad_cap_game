@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7wbr15nxakof"
-path="res://.godot/imported/tilemap.svg-a1598f3f0a7ed82cbecd902cd47b03cf.ctex"
+uid="uid://bn627mdpf0udr"
+path="res://.godot/imported/ghost_hint.svg-52ffbbfdae960677d6aa8fefee8e36c4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/tilemap.svg"
-dest_files=["res://.godot/imported/tilemap.svg-a1598f3f0a7ed82cbecd902cd47b03cf.ctex"]
+source_file="res://asset/field/ghost_hint.svg"
+dest_files=["res://.godot/imported/ghost_hint.svg-52ffbbfdae960677d6aa8fefee8e36c4.ctex"]
 
 [params]
 

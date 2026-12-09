@@ -2,9 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://c1hvvg3bnvpug" path="res://asset/logo_white.svg" id="1_feb5d"]
 [ext_resource type="Script" uid="uid://cclk5dab20uvp" path="res://game/cam.gd" id="2_7jktm"]
-[ext_resource type="Texture2D" uid="uid://b7wbr15nxakof" path="res://asset/tilemap.svg" id="2_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://b7wbr15nxakof" path="res://asset/field/tilemap.svg" id="2_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://dk555eqiru141" path="res://object/ally/suriken/suriken.tscn" id="3_7jktm"]
 [ext_resource type="Script" uid="uid://t3djpyq3irib" path="res://field/field.gd" id="4_7jktm"]
+[ext_resource type="Texture2D" uid="uid://bn627mdpf0udr" path="res://asset/field/ghost_hint.svg" id="6_hve3p"]
 [ext_resource type="PackedScene" uid="uid://bldt2v4e8553m" path="res://asset/topnii.blend" id="6_j5wjh"]
 [ext_resource type="Script" uid="uid://b6uisn434b825" path="res://object/ally/drag_cmp.gd" id="7_eow3j"]
 [ext_resource type="Shader" uid="uid://dfnyhk8l72dkl" path="res://object/topnii/3d_outline.gdshader" id="8_hve3p"]
@@ -26,6 +27,72 @@ tile_size = Vector2i(100, 100)
 physics_layer_0/collision_layer = 2
 physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_33cqm")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hve3p"]
+texture = ExtResource("6_hve3p")
+texture_region_size = Vector2i(100, 100)
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_0ctre"]
+tile_shape = 3
+tile_size = Vector2i(100, 100)
+sources/1 = SubResource("TileSetAtlasSource_hve3p")
+
+[sub_resource type="Animation" id="Animation_hve3p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_mfdv2"]
+resource_name = "flicker"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.6862745), Color(1, 1, 1, 0.2901961)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iotsf"]
+_data = {
+&"RESET": SubResource("Animation_hve3p"),
+&"flicker": SubResource("Animation_mfdv2")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lc2xo"]
+animation = &"flicker"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_215e1"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_7sc4i"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0ctre"]
+graph_offset = Vector2(-223.6861, -45.282196)
+nodes/output/position = Vector2(480, 160)
+nodes/Blend2/node = SubResource("AnimationNodeBlend2_215e1")
+nodes/Blend2/position = Vector2(80, 40)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_7sc4i")
+nodes/TimeScale/position = Vector2(240, 280)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_lc2xo")
+nodes/Animation/position = Vector2(2.1160555, 342.5842)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fxc4e"]
 render_priority = 0
@@ -108,6 +175,7 @@ position = Vector2(2, 24)
 
 [node name="Field" type="Node2D" parent="." unique_id=1647500780]
 unique_name_in_owner = true
+z_index = -10
 scale = Vector2(0.5, 0.5)
 script = ExtResource("4_7jktm")
 metadata/_custom_type_script = "uid://t3djpyq3irib"
@@ -117,6 +185,19 @@ z_index = -5
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAP//AAAAAAAAAAD+////AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAACAAAAAAAAAAAAAAACAP//AAAAAAAAAAACAP7/AAAAAAAAAAABAP7/AAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD8////AAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAABAP//AAAAAAAAAAABAAMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAD+/wIAAAAAAAAAAAD//wIAAAAAAAAAAAD///n/AAAAAAAAAAD///r/AAAAAAAAAAD+//r/AAAAAAAAAAD9//v/AAAAAAAAAAD9//z/AAAAAAAAAAD8//3/AAAAAAAAAAD8//7/AAAAAAAAAAD7////AAAAAAAAAAD7/wAAAAAAAAAAAAD6/wEAAAAAAAAAAAD6/wIAAAAAAAAAAAD5/wMAAAAAAAAAAAD5/wQAAAAAAAAAAAD4/wUAAAAAAAAAAAD5/wYAAAAAAAAAAAD6/wYAAAAAAAAAAAD7/wYAAAAAAAAAAAD8/wYAAAAAAAAAAAD8/wcAAAAAAAAAAAD9/wcAAAAAAAAAAAD+/wcAAAAAAAAAAAD//wcAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAIAAAAAAAAAAAAAAAEAAAAAAAAAAAD+//7/AAAAAAAAAAD9//7/AAAAAAAAAAD7/wEAAAAAAAAAAAD7/wIAAAAAAAAAAAD6/wMAAAAAAAAAAAD6/wQAAAAAAAAAAAD6/wUAAAAAAAAAAAD9/wYAAAAAAAAAAAD9/wUAAAAAAAAAAAD+/wQAAAAAAAAAAAD+/wMAAAAAAAAAAAD9/wMAAAAAAAAAAAD8/wMAAAAAAAAAAAD7/wMAAAAAAAAAAAD7/wQAAAAAAAAAAAD7/wUAAAAAAAAAAAD5/wUAAAAAAAAAAAD8/wUAAAAAAAAAAAD+/wUAAAAAAAAAAAD//wUAAAAAAAAAAAD//wQAAAAAAAAAAAD//wMAAAAAAAAAAAD9/wIAAAAAAAAAAAD8/wQAAAAAAAAAAAD9/wQAAAAAAAAAAAD8/wIAAAAAAAAAAAD8/wAAAAAAAAAAAAD+/wgAAAAAAAAAAAD+/wYAAAAAAAAAAAD//wYAAAAAAAAAAAAAAAIAAAAAAAAAAAACAAQAAAAAAAAAAAACAAMAAAAAAAAAAAADAAIAAAAAAAAAAAACAAEAAAAAAAAAAAADAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAIAAAAAAAAAAAADAAUAAAAAAAAAAAADAAMAAAAAAAAAAAABAAUAAAAAAAAAAAADAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAIAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAP//AAAAAAAAAAAEAP7/AAAAAAAAAAADAP7/AAAAAAAAAAD7//7/AAAAAAAAAAD6//7/AAAAAAAAAAD5////AAAAAAAAAAD4////AAAAAAAAAAD3////AAAAAAAAAAD2////AAAAAAAAAAD2/wAAAAAAAAAAAAD2/wEAAAAAAAAAAAD3/wIAAAAAAAAAAAD3/wMAAAAAAAAAAAD4/wMAAAAAAAAAAAD6/wAAAAAAAAAAAAD5/wEAAAAAAAAAAAD5/wIAAAAAAAAAAAD5/wAAAAAAAAAAAAD4/wEAAAAAAAAAAAD3/wEAAAAAAAAAAAD4/wIAAAAAAAAAAAD4/wAAAAAAAAAAAAD6////AAAAAAAAAAD3/wAAAAAAAAAAAAD4//7/AAAAAAAAAAD4//3/AAAAAAAAAAD5//3/AAAAAAAAAAD6//z/AAAAAAAAAAD7//z/AAAAAAAAAAD6//v/AAAAAAAAAAD7//v/AAAAAAAAAAD8//r/AAAAAAAAAAD8//n/AAAAAAAAAAD9//n/AAAAAAAAAAD7//3/AAAAAAAAAAD6//3/AAAAAAAAAAD8//z/AAAAAAAAAAD9//r/AAAAAAAAAAD8//v/AAAAAAAAAAD5//7/AAAAAAAAAAD9//3/AAAAAAAAAAD+//3/AAAAAAAAAAD///3/AAAAAAAAAAAAAPz/AAAAAAAAAAAAAPv/AAAAAAAAAAD///v/AAAAAAAAAAD+//v/AAAAAAAAAAD+//z/AAAAAAAAAAD///z/AAAAAAAAAAACAP3/AAAAAAAAAAADAPz/AAAAAAAAAAACAPv/AAAAAAAAAAABAPv/AAAAAAAAAAAAAPr/AAAAAAAAAAABAPz/AAAAAAAAAAABAP3/AAAAAAAAAAACAPz/AAAAAAAAAAD+//n/AAAAAAAAAAAAAP3/AAAAAAAAAAADAP3/AAAAAAAAAAAEAPz/AAAAAAAAAAAEAP3/AAAAAAAAAAACAPr/AAAAAAAAAAABAPr/AAAAAAAAAAA=")
 tile_set = SubResource("TileSet_5kiuu")
+
+[node name="GhostHint" type="TileMapLayer" parent="Field" unique_id=1658838083]
+tile_map_data = PackedByteArray("AAD//wAAAQAAAAAAAAD+/wAAAQAAAAAAAAD9/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wIAAQAAAAAAAAD8/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD//wQAAQAAAAAAAAD+/wIAAQABAAAAAAD//wIAAQABAAAAAAAAAAIAAQABAAAAAAAAAAMAAQABAAAAAAAAAAQAAQABAAAAAAD//wMAAQABAAAAAAA=")
+tile_set = SubResource("TileSet_0ctre")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Field/GhostHint" unique_id=1837295166]
+libraries/ = SubResource("AnimationLibrary_iotsf")
+
+[node name="AnimationTree" type="AnimationTree" parent="Field/GhostHint" unique_id=1989001637]
+tree_root = SubResource("AnimationNodeBlendTree_0ctre")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Blend2/blend_amount = 0.0
+parameters/TimeScale/scale = 2.0
 
 [node name="Topnii" type="Node2D" parent="." unique_id=850382989]
 position = Vector2(101, -84)
