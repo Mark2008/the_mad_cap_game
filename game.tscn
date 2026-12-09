@@ -131,20 +131,6 @@ text = "coin: idkasdf"
 label_settings = SubResource("LabelSettings_n4st5")
 horizontal_alignment = 2
 
-[node name="ContinueBtn" type="Button" parent="CanvasLayer" unique_id=1253325770]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -54.0
-offset_top = -31.0
-offset_right = 54.0
-grow_horizontal = 2
-grow_vertical = 0
-size_flags_vertical = 8
-text = "continue >>>"
-
 [node name="Cam" type="Camera2D" parent="." unique_id=656759514]
 unique_name_in_owner = true
 script = ExtResource("2_7jktm")
