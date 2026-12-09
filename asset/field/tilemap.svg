@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="150"
+   width="300"
    height="150"
-   viewBox="0 0 39.687499 39.6875"
+   viewBox="0 0 79.374998 39.6875"
    version="1.1"
    id="svg1"
    sodipodi:docname="tilemap.svg"
@@ -24,9 +24,9 @@
      inkscape:deskcolor="#505050"
      inkscape:document-units="px"
      showgrid="true"
-     inkscape:zoom="5.7466667"
-     inkscape:cx="61.2529"
-     inkscape:cy="57.076566"
+     inkscape:zoom="2.8733334"
+     inkscape:cx="194.19953"
+     inkscape:cy="31.322506"
      inkscape:window-width="1920"
      inkscape:window-height="1057"
      inkscape:window-x="-8"
@@ -55,24 +55,24 @@
      inkscape:groupmode="layer"
      id="layer1">
     <path
-       id="path3"
-       style="fill:#6e573d;fill-opacity:1;stroke:none;stroke-width:0.374178;stroke-linecap:round;stroke-linejoin:round"
-       d="M 13.229166,13.229167 V 39.6875 L 26.458333,33.072916 V 19.84375 Z"
-       sodipodi:nodetypes="ccccc" />
-    <path
-       id="path2"
-       style="fill:#7a634a;fill-opacity:1;stroke:none;stroke-width:0.374178;stroke-linecap:round;stroke-linejoin:round"
-       d="M 13.229166,13.229167 0,19.84375 V 33.072916 L 13.229166,39.6875 Z"
-       sodipodi:nodetypes="ccccc" />
-    <path
        id="rect1"
-       style="fill:#7f674a;stroke:none;stroke-width:0.374178;stroke-linecap:round;stroke-linejoin:round;fill-opacity:1"
+       style="fill:#997a58;fill-opacity:1;stroke:none;stroke-width:0.374178;stroke-linecap:round;stroke-linejoin:round"
        d="M 13.229166,0 0,6.6145832 V 19.84375 L 13.229166,26.458333 26.458333,19.84375 V 6.6145832 Z"
        sodipodi:nodetypes="ccccccc" />
     <path
        id="path1"
-       style="fill:#ab8b64;fill-opacity:1;stroke:none;stroke-width:0.344226;stroke-linecap:round;stroke-linejoin:round"
-       d="M 13.229166,1.0589472 1.0589472,7.1440568 V 19.314276 l 12.1702188,6.08511 12.17022,-6.08511 V 7.1440568 Z"
+       style="fill:#ab8b64;fill-opacity:1;stroke:none;stroke-width:0.357249;stroke-linecap:round;stroke-linejoin:round"
+       d="m 18.385778,-28.775739 -12.6306302,6.315316 v 12.6306306 l 12.6306302,6.315316 12.630633,-6.315316 V -22.460423 Z"
+       sodipodi:nodetypes="ccccccc" />
+    <path
+       id="path2"
+       style="fill:#ab8b64;fill-opacity:1;stroke:none;stroke-width:0.374178;stroke-linecap:round;stroke-linejoin:round"
+       d="M 39.687498,-2.6372477e-7 26.458332,6.6145829 V 19.84375 L 39.687498,26.458333 52.916665,19.84375 V 6.6145829 Z"
+       sodipodi:nodetypes="ccccccc" />
+    <path
+       id="path3"
+       style="fill:#a3845f;fill-opacity:1;stroke:none;stroke-width:0.374178;stroke-linecap:round;stroke-linejoin:round"
+       d="M 66.145831,-1.4673991e-6 52.916665,6.6145817 V 19.843749 l 13.229166,6.614583 13.229167,-6.614583 V 6.6145817 Z"
        sodipodi:nodetypes="ccccccc" />
   </g>
 </svg>

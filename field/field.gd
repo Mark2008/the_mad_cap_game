@@ -17,6 +17,8 @@ func _process(delta: float) -> void:
 				if is_instance_of(c, DragCmp):
 					(c as DragCmp).drag_start_f()
 
+func _ready() -> void:
+	_fill_ground(Vector2i(-10, -10), Vector2i(10, 10))
 
 # tile internal data operation
 func is_occupied(c: Vector2i) -> bool:
@@ -80,3 +82,20 @@ static func axial_to_offset(v: Vector2i) -> Vector2i:
 
 static func axial_dist(v: Vector2i) -> int:
 	return max(abs(v.x), abs(v.y), abs(v.x + v.y))
+
+# internal
+func _fill_ground(v1: Vector2i, v2: Vector2i):
+	var Mx := max(v1.x, v2.x) as int
+	var mx := min(v1.x, v2.x) as int
+	var My := max(v1.y, v2.y) as int
+	var my := min(v1.y, v2.y) as int
+
+	for i in range(my, My + 1):
+		for j in range(mx, Mx + 1):
+			var off := Vector2i(j, i)
+			ground_lyr.set_cell(off, 0, Vector2i(_gen_ground(offset_to_axial(off)), 0))
+			print(_gen_ground(offset_to_axial(off)))
+# SRP is gone
+func _gen_ground(v: Vector2i) -> int:
+	var a := v.x - v.y
+	return a - floori(a / 3.0) * 3
