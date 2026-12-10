@@ -17,12 +17,20 @@ var last_rot_y := 0.0
 
 var countdown := 11
 
-func _process(delta: float) -> void:
-	crank.rotate_y(ROT * delta * 2.0 * PI)
 
-	if last_rot_y > 0.0 and crank.rotation.y < 0.0:
-		next_cycle()
-	last_rot_y = crank.rotation.y
+func _ready() -> void:
+	TurnSys.end_turn.connect(func():
+		countdown = 11
+		lbl_update()
+	)
+
+func _process(delta: float) -> void:
+	if not TurnSys.is_running():
+		crank.rotate_y(ROT * delta * 2.0 * PI)
+
+		if last_rot_y > 0.0 and crank.rotation.y < 0.0:
+			next_cycle()
+		last_rot_y = crank.rotation.y
 
 func next_cycle():
 	var tween := create_tween()
@@ -41,6 +49,8 @@ func next_cycle():
 	countdown -= 1
 	if countdown == 0:
 		TurnSys.trigger_turn()
-		countdown = 11
 
+	lbl_update()
+
+func lbl_update():
 	countdown_lbl.text = str(countdown)
