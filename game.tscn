@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://dc3d166qjbt62" path="res://game/object_spawner.gd" id="7_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://dqlxplsy7jjn2" path="res://object/foe/alfa/foe_alfa.tscn" id="8_j5wjh"]
 [ext_resource type="Script" uid="uid://jmy4858tjjyo" path="res://game/object_spawn_planner.gd" id="9_vef74"]
+[ext_resource type="Script" uid="uid://bisiyg204lpfw" path="res://object/foe/foe_list.gd" id="10_hve3p"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_n4st5"]
 font = ExtResource("1_j5wjh")
@@ -61,6 +62,7 @@ label_settings = SubResource("LabelSettings_n4st5")
 horizontal_alignment = 2
 
 [node name="ObjectSpawner" type="Node" parent="." unique_id=1436536492 node_paths=PackedStringArray("target")]
+unique_name_in_owner = true
 script = ExtResource("7_j5wjh")
 scenes = Dictionary[StringName, PackedScene]({
 &"ally_suriken": ExtResource("3_7jktm"),
@@ -74,3 +76,6 @@ metadata/_custom_type_script = "uid://dc3d166qjbt62"
 script = ExtResource("9_vef74")
 spawner = NodePath("..")
 metadata/_custom_type_script = "uid://jmy4858tjjyo"
+
+[node name="FoeList" type="Node" parent="." unique_id=896684975]
+script = ExtResource("10_hve3p")
