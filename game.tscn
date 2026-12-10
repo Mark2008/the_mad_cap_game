@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://dk555eqiru141" path="res://object/ally/suriken/suriken.tscn" id="3_7jktm"]
 [ext_resource type="PackedScene" uid="uid://cmsiq3fyuerak" path="res://field/field.tscn" id="5_ryrav"]
 [ext_resource type="PackedScene" uid="uid://blrlss7qu4n07" path="res://object/topnii/topnii.tscn" id="7_eow3j"]
+[ext_resource type="Script" uid="uid://dc3d166qjbt62" path="res://game/object_spawner.gd" id="7_j5wjh"]
+[ext_resource type="PackedScene" uid="uid://dqlxplsy7jjn2" path="res://object/foe/alfa/foe_alfa.tscn" id="8_j5wjh"]
+[ext_resource type="Script" uid="uid://jmy4858tjjyo" path="res://game/object_spawn_planner.gd" id="9_vef74"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_n4st5"]
 font = ExtResource("1_j5wjh")
@@ -57,10 +60,17 @@ text = "coin: idkasdf"
 label_settings = SubResource("LabelSettings_n4st5")
 horizontal_alignment = 2
 
-[node name="SurikenAlly" parent="." unique_id=1233459332 instance=ExtResource("3_7jktm")]
-position = Vector2(-96, 22)
+[node name="ObjectSpawner" type="Node" parent="." unique_id=1436536492 node_paths=PackedStringArray("target")]
+script = ExtResource("7_j5wjh")
+scenes = Dictionary[StringName, PackedScene]({
+&"ally_suriken": ExtResource("3_7jktm"),
+&"foe_alfa": ExtResource("8_j5wjh"),
+&"topnii": ExtResource("7_eow3j")
+})
+target = NodePath("..")
+metadata/_custom_type_script = "uid://dc3d166qjbt62"
 
-[node name="SurikenAlly2" parent="." unique_id=1335718054 instance=ExtResource("3_7jktm")]
-position = Vector2(79, -36)
-
-[node name="Topnii" parent="." unique_id=1419189523 instance=ExtResource("7_eow3j")]
+[node name="ObjectSpawnPlanner" type="Node" parent="ObjectSpawner" unique_id=1215766171 node_paths=PackedStringArray("spawner")]
+script = ExtResource("9_vef74")
+spawner = NodePath("..")
+metadata/_custom_type_script = "uid://jmy4858tjjyo"
