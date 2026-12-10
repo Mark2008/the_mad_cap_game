@@ -22,6 +22,8 @@ func _ready() -> void:
 
 	ready_field()
 
+	TurnSys.start_turn.connect(end_drag)
+
 	# 병리적;;
 	mouse_entered.connect(func(): mouse_in = true)
 	mouse_exited.connect(func(): mouse_in = false)
@@ -49,8 +51,11 @@ func _process(delta: float) -> void:
 	# 	drag_start_f()
 
 	if Input.is_action_just_released("MLB"):
-		drag_end.emit()
-		dragging = false
+		end_drag()
+
+func end_drag():
+	drag_end.emit()
+	dragging = false
 
 func drag_start_f():
 	dragging = true

@@ -9,6 +9,10 @@ class_name Field
 var data: Dictionary[Vector2i, FieldEntry] = {}
 
 func _process(delta: float) -> void:
+	if not TurnSys.is_running():
+		process_drag_start()
+
+func process_drag_start():
 	if Input.is_action_just_pressed("MLB"):
 		var off := global_to_offset(get_global_mouse_position())
 		var e := get_entry(off)
