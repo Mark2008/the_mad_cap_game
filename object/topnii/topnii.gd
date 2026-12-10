@@ -40,7 +40,7 @@ func next_cycle():
 
 	countdown -= 1
 	if countdown == 0:
-		TurnSys.next_turn()
+		TurnSys.trigger_turn()
 		countdown = 11
 
 	countdown_lbl.text = str(countdown)
