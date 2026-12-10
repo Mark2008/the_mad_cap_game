@@ -7,6 +7,8 @@ class_name ObjectSpawner
 @onready var field: Field = %Field
 @onready var list: ObjList = %ObjList
 
+var domain: Array[Vector2i] = []
+
 func _ready() -> void:
 	assert(target)
 
@@ -25,10 +27,8 @@ func spawn_foe(off: Vector2i, key: StringName) -> Foe:
 	list.add_foe(n)
 	return n
 
-func calculate_domain(r: int):
-	domain.clear()
-
-
+# func calculate_domain(r: int):
+	# domain = Field.range_array()
 
 ##외부접근금지금지금지금짐ㄱㅁㄴㅇㄹ
 func _spawn(off: Vector2i, key: StringName) -> Node2D:

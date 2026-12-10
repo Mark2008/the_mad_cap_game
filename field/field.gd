@@ -16,7 +16,7 @@ func process_drag_start():
 	if Input.is_action_just_pressed("MLB"):
 		var off := global_to_offset(get_global_mouse_position())
 		var e := get_entry(off)
-		if e:
+		if e and e.node:
 			for c in e.node.get_children():
 				if is_instance_of(c, DragCmp):
 					(c as DragCmp).drag_start_f()
