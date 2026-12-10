@@ -12,12 +12,8 @@ func trigger_turn():
 	start_turn.emit()
 	running = true
 
-	await get_tree().process_frame
-	while cnt > 0:
-		await get_tree().process_frame
-
-	end_turn.emit()
-	running = false
+	if cnt == 0:
+		push_error("no actor")
 
 func is_running():
 	return running
@@ -27,3 +23,6 @@ func add_actor():
 
 func end_actor():
 	cnt -= 1
+	if cnt <= 0:
+		end_turn.emit()
+		running = false
