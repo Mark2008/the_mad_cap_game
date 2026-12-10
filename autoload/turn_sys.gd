@@ -1,14 +1,22 @@
 ## Autoload (TurnSys)
 extends Node
 
-signal start_turn
+signal pre_turn		# ie. spawn enemies
+signal start_turn	# acturally conduct the turn
 signal end_turn
 
+signal update_wave
+
+var wave := 0
 var cnt := 0
 var running := false
 
 ## emit from topnii
 func trigger_turn():
+	wave += 1
+	update_wave.emit()
+
+	pre_turn.emit()
 	start_turn.emit()
 
 	if cnt == 0:

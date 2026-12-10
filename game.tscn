@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://dvf2upidadgf3" path="res://asset/font/Montserrat-Black.ttf" id="1_j5wjh"]
 [ext_resource type="Script" uid="uid://cclk5dab20uvp" path="res://game/cam.gd" id="2_7jktm"]
 [ext_resource type="PackedScene" uid="uid://dk555eqiru141" path="res://object/ally/suriken/suriken.tscn" id="3_7jktm"]
+[ext_resource type="Script" uid="uid://du27y6secxqmc" path="res://game/hud.gd" id="3_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://cmsiq3fyuerak" path="res://field/field.tscn" id="5_ryrav"]
 [ext_resource type="PackedScene" uid="uid://blrlss7qu4n07" path="res://object/topnii/topnii.tscn" id="7_eow3j"]
 [ext_resource type="Script" uid="uid://dc3d166qjbt62" path="res://game/object_spawner.gd" id="7_j5wjh"]
@@ -25,18 +26,20 @@ metadata/_custom_type_script = "uid://cclk5dab20uvp"
 [node name="Field" parent="." unique_id=281622543 instance=ExtResource("5_ryrav")]
 unique_name_in_owner = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1244039562]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=325680456]
+script = ExtResource("3_mfdv2")
+metadata/_custom_type_script = "uid://du27y6secxqmc"
 
-[node name="WaveLbl" type="Label" parent="CanvasLayer" unique_id=801269599]
+[node name="WaveLbl" type="Label" parent="HUD" unique_id=801269599]
 offset_left = 10.0
 offset_top = 10.0
 offset_right = 69.0
 offset_bottom = 33.0
-text = "Wave N"
+text = "Wave 0"
 label_settings = SubResource("LabelSettings_n4st5")
 metadata/_edit_use_anchors_ = true
 
-[node name="Logo" type="TextureRect" parent="CanvasLayer" unique_id=2144605775]
+[node name="Logo" type="TextureRect" parent="HUD" unique_id=2144605775]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -48,7 +51,8 @@ grow_vertical = 0
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_feb5d")
 
-[node name="CoinLbl" type="Label" parent="CanvasLayer" unique_id=714899545]
+[node name="CoinLbl" type="Label" parent="HUD" unique_id=714899545]
+visible = false
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
