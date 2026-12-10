@@ -1,4 +1,4 @@
-extends Node2D
+extends FObj
 class_name Topnii
 
 const ROT := 1.0
