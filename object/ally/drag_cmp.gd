@@ -31,10 +31,10 @@ func ready_field():
 	last_off = field.global_to_offset(_gg())
 	_gg_s(field.offset_to_global(last_off))
 
-	var e := FieldEntry.new()
+	var e := field.get_entry(last_off)
 	e.node = get_parent() as Node2D
-	field.new_entry(last_off, e)
-
+	e.occupy = FieldEntry.Occupy.Ally
+	field.update(last_off)
 
 func _process(delta: float) -> void:
 	if dragging:
@@ -63,7 +63,17 @@ func check_occupied(off: Vector2i) -> bool:
 
 func move_entry(off: Vector2i):
 	## override this
-	field.move_entry(last_off, off)
+	var e0 := field.get_entry(last_off)
+	var e1 := field.get_entry(off)
+
+	e1.node = e0.node
+	e1.occupy = e0.occupy
+
+	e0.node = null
+	e0.occupy = FieldEntry.Occupy.Blank
+
+	field.update(last_off)
+	field.update(off)
 
 
 func get_target_pos() -> Vector2:

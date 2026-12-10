@@ -17,12 +17,18 @@ func ready_field():
 	var off := field.global_to_offset(_gg())
 	_gg_s(field.offset_to_global(off))
 
-	last_axi_s = dd.map(func(d): return Field.offset_to_axial(off) + d)
-	for axi in last_axi_s:
-		var e := FieldEntry.new()
-		e.node = get_parent() as Node2D
-		field.new_entry(Field.axial_to_offset(axi), e)
+	var a0 := Field.offset_to_axial(off)
 
+	last_axi_s = dd.map(func(d):
+		var a := a0 + d as Vector2i
+		var o := Field.axial_to_offset(a)
+		var e := field.get_entry(o)
+		e.node = get_parent() as Node2D
+		e.occupy = FieldEntry.Occupy.Topnii
+		field.update(o)
+
+		return a
+	)
 
 func check_occupied(off) -> bool:
 	## override
@@ -35,15 +41,19 @@ func check_occupied(off) -> bool:
 
 func move_entry(off: Vector2i):
 	## override
-	## 정시ㅣㄴ병MAXX코드I롸잇ㅋ
-	var arr := dd.map(func(d):
-		var o := Field.axial_to_offset(last_axi_s[3] + d)
+	for a in last_axi_s:
+		var o := Field.axial_to_offset(a)
 		var e := field.get_entry(o)
-		field.pop_entry(o)
-		return e
-	)
+		e.node = null
+		e.occupy = FieldEntry.Occupy.Blank
+		field.update(o)
+
 	var aaa := Field.offset_to_axial(off)
-	range(7).map(func(i):
-		last_axi_s[i] = aaa + dd[i]
-		field.new_entry(Field.axial_to_offset(aaa + dd[i]), arr[i])
+	last_axi_s = dd.map(func(d):
+		var o := Field.axial_to_offset(aaa + d)
+		var e := field.get_entry(o)
+		e.node = get_parent() as Node2D
+		e.occupy = FieldEntry.Occupy.Topnii
+		field.update(o)
+		return aaa + d
 	)

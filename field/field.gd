@@ -17,42 +17,40 @@ func _process(delta: float) -> void:
 				if is_instance_of(c, DragCmp):
 					(c as DragCmp).drag_start_f()
 
-func _ready() -> void:
-	_fill_ground(Vector2i(-10, -10), Vector2i(10, 10))
+## TODO Entry가 복잡해짐에따라 그냥 get에서도 자동 생성하는 미친 코드 도래. 따라서 사용하지 않는 entry에 대하여 GC필요
 
 # tile internal data operation
 func is_occupied(c: Vector2i) -> bool:
-	return data.has(c)
+	if not data.has(c):
+		return false
+
+	var e := data[c]
+	return e.occupy != FieldEntry.Occupy.Blank
 
 func get_entry(c: Vector2i) -> FieldEntry:
 	if not data.has(c):
-		return null
+		var e := FieldEntry.new()
+		data[c] = e
+		return e
 	return data[c]
 
-func new_entry(c: Vector2i, entry: FieldEntry) -> bool:
-	if is_occupied(c):
-		return false
-	data[c] = entry
-	occupy_hint_lyr.set_cell(c, 1, Vector2i(0, 0))
+func pop_entry(c: Vector2i) -> FieldEntry:
+	if not data.has(c):
+		return null
+	var e := data[c]
+	data.erase(c)
+	return e
 
-	return true
-
-func pop_entry(c: Vector2i) -> bool:
-	if is_occupied(c):
+func update(c: Vector2i):
+	if not data.has(c):
 		occupy_hint_lyr.erase_cell(c)
-		data.erase(c)
-		return true
-	return false
+		return
 
-func move_entry(from: Vector2i, to: Vector2i) -> bool:
-	if not is_occupied(from) or is_occupied(to):
-		return false
-
-	var e := get_entry(from)
-	new_entry(to, e)
-	pop_entry(from)
-	return true
-
+	var e := data[c]
+	if e.occupy != FieldEntry.Occupy.Blank:
+		occupy_hint_lyr.set_cell(c, 1, Vector2i(0, 0))
+	else:
+		occupy_hint_lyr.erase_cell(c)
 
 # tile coord operation
 func global_to_offset(v: Vector2) -> Vector2i:
@@ -82,20 +80,3 @@ static func axial_to_offset(v: Vector2i) -> Vector2i:
 
 static func axial_dist(v: Vector2i) -> int:
 	return max(abs(v.x), abs(v.y), abs(v.x + v.y))
-
-# internal
-func _fill_ground(v1: Vector2i, v2: Vector2i):
-	var Mx := max(v1.x, v2.x) as int
-	var mx := min(v1.x, v2.x) as int
-	var My := max(v1.y, v2.y) as int
-	var my := min(v1.y, v2.y) as int
-
-	for i in range(my, My + 1):
-		for j in range(mx, Mx + 1):
-			var off := Vector2i(j, i)
-			ground_lyr.set_cell(off, 0, Vector2i(_gen_ground(offset_to_axial(off)), 0))
-
-# SRP is gone
-func _gen_ground(v: Vector2i) -> int:
-	var a := v.x - v.y
-	return a - floori(a / 3.0) * 3
