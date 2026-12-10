@@ -59,7 +59,8 @@ func game_loop():
 		start_turn.emit()
 
 		_put('waiting _end_turn_internal')
-		await _end_turn_internal
+		if cnt > 0: # dont need condition future
+			await _end_turn_internal
 		running = false
 		end_turn.emit()
 

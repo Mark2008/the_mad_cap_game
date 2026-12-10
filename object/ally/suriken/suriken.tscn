@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://b6uisn434b825" path="res://object/ally/drag_cmp.gd" id="3_v16q7"]
 [ext_resource type="Script" uid="uid://blcxnk1vucsea" path="res://misc/target_follow.gd" id="6_357b3"]
 [ext_resource type="Script" uid="uid://divqjgdhvhj0e" path="res://object/ally/suriken/animation_tree.gd" id="6_gkn4t"]
-[ext_resource type="Script" uid="uid://c42kuwbkredpb" path="res://object/turn_action.gd" id="7_6h8gq"]
+[ext_resource type="Script" uid="uid://bgs38ms1xfp2i" path="res://object/ally/suriken/turn_action.gd" id="7_6h8gq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8b88c"]
 atlas = ExtResource("2_8b88c")
@@ -251,6 +251,6 @@ script = ExtResource("6_gkn4t")
 script = ExtResource("6_357b3")
 metadata/_custom_type_script = "uid://blcxnk1vucsea"
 
-[node name="TurnAction" type="Node2D" parent="." unique_id=243409846]
+[node name="TurnAction" type="Node2D" parent="." unique_id=1739185673]
 script = ExtResource("7_6h8gq")
 metadata/_custom_type_script = "uid://c42kuwbkredpb"
