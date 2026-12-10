@@ -7,7 +7,6 @@ class_name ObjectSpawner
 @onready var field: Field = %Field
 @onready var list: ObjList = %ObjList
 
-var domain: Array[Vector2i] = []
 
 func _ready() -> void:
 	assert(target)
@@ -22,13 +21,18 @@ func spawn_ally(off: Vector2i, key: StringName) -> Ally:
 	list.add_ally(n)
 	return n
 
-func spawn_foe(off: Vector2i, key: StringName) -> Foe:
-	var n := _spawn(off, "foe_" + key)
-	list.add_foe(n)
+func spawn_foe_placeholder(off: Vector2i, key: StringName) -> FoePlaceholder:
+	var n := FoePlaceholder.new()
+	n.spawner = self
+	n.field = field
+	n.off = off
+	n.key = key
+	target.add_child(n)
 	return n
 
-# func calculate_domain(r: int):
-	# domain = Field.range_array()
+func spawn_foe_real(np: FoePlaceholder):
+	var n := _spawn(np.off, np.key)
+	list.add_foe(n)
 
 ##외부접근금지금지금지금짐ㄱㅁㄴㅇㄹ
 func _spawn(off: Vector2i, key: StringName) -> Node2D:

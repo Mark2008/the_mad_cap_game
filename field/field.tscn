@@ -29,6 +29,7 @@ texture_region_size = Vector2i(100, 100)
 1:0/0 = 0
 2:0/0 = 0
 3:0/0 = 0
+4:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_0ctre"]
 tile_shape = 3
@@ -80,7 +81,6 @@ animation = &"flicker"
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_7sc4i"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0ctre"]
-graph_offset = Vector2(-223.6861, -45.282196)
 nodes/output/position = Vector2(480, 160)
 nodes/Blend2/node = SubResource("AnimationNodeBlend2_215e1")
 nodes/Blend2/position = Vector2(80, 40)

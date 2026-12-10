@@ -5,4 +5,4 @@ class_name FObj
 
 ## TODO make loose coupling
 func get_offset() -> Vector2i:
-	return (get_node("/root/%Field") as Field).global_to_offset(global_position)
+	return (get_node("/root/Game/%Field") as Field).global_to_offset(global_position)

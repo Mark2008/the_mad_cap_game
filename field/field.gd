@@ -4,6 +4,7 @@ class_name Field
 
 @onready var ground_lyr: TileMapLayer = $GroundLyr
 @onready var occupy_hint_lyr: TileMapLayer = $OccupyHintLyr
+@onready var attack_hint_lyr: TileMapLayer = $AttackHintLyr
 
 
 var data: Dictionary[Vector2i, FieldEntry] = {}
@@ -51,10 +52,24 @@ func update(c: Vector2i):
 		return
 
 	var e := data[c]
-	if e.occupy != FieldEntry.Occupy.Blank:
-		occupy_hint_lyr.set_cell(c, 1, Vector2i(0, 0))
-	else:
-		occupy_hint_lyr.erase_cell(c)
+	match e.occupy:
+		FieldEntry.Occupy.Blank:
+			occupy_hint_lyr.erase_cell(c)
+		FieldEntry.Occupy.Ally, FieldEntry.Occupy.Topnii:
+			occupy_hint_lyr.set_cell(c, 1, Vector2i(0, 0))
+		FieldEntry.Occupy.Foe:
+			occupy_hint_lyr.set_cell(c, 1, Vector2i(1, 0))
+
+	match e.attack_hint:
+		FieldEntry.AttackHint.Blank:
+			attack_hint_lyr.erase_cell(c)
+		FieldEntry.AttackHint.Body:
+			attack_hint_lyr.set_cell(c, 1, Vector2i(2, 0))
+		FieldEntry.AttackHint.Projectile:
+			attack_hint_lyr.set_cell(c, 1, Vector2i(3, 0))
+		FieldEntry.AttackHint.Spawn:
+			attack_hint_lyr.set_cell(c, 1, Vector2i(4, 0))
+
 
 # tile coord operation
 func global_to_offset(v: Vector2) -> Vector2i:
@@ -91,7 +106,6 @@ static func range_array(v: Vector2i, r: int) -> Array[Vector2i]:
 	for i in range(-r, 0):
 		for j in range(-r - i, r + 1):
 			res.append(Vector2i(j, i))
-			print(j, i)
 	for i in range(0, r+1):
 		for j in range(-r, r - i + 1):
 			res.append(Vector2i(j, i))

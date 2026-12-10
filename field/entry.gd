@@ -4,13 +4,14 @@ enum Occupy {
 	Blank,
 	Ally,
 	Topnii,
-	Enemy,
+	Foe,
 }
 
 enum AttackHint {
 	Blank,
 	Body,
 	Projectile,
+	Spawn,
 }
 
 var occupy: Occupy = Occupy.Blank

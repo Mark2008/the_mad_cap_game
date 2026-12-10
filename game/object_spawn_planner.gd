@@ -1,7 +1,11 @@
 extends Node
 class_name ObjectSpawnPlanner
 
+const FOE_SPAWN_RANGE_MIN := 7
+const FOE_SPAWN_RANGE_MAX := 10
+
 @export var spawner: ObjectSpawner
+@onready var field: Field = %Field
 
 func _ready() -> void:
 	assert(spawner)
@@ -31,4 +35,31 @@ func plan_spawn():
 	## plan of prescribed spawn thing idk
 
 	## TODO: change strategy
-	pass
+
+	var to_spawn: Array[StringName] = [
+		"alfa",
+	]
+
+	var topnii_off := spawner.list.get_topnii().get_offset()
+	var topnii_axi := Field.offset_to_axial(topnii_off)
+	var domain = Field.range_array(topnii_off, FOE_SPAWN_RANGE_MAX).filter(
+		func(x): return Field.axial_dist(topnii_axi - Field.offset_to_axial(x)) >= FOE_SPAWN_RANGE_MIN
+	)
+
+	## TODO: time complexity
+	for a in range(len(domain)):
+		var i = randi_range(0, len(domain))
+
+		if available_spawn(domain[i]):
+			var key := to_spawn.back() as StringName
+			to_spawn.pop_back()
+			spawner.spawn_foe_placeholder(domain[i], key)
+
+		if to_spawn.is_empty():
+			break
+
+		domain.pop_at(i) # andweeeeee O(n)
+
+func available_spawn(v: Vector2i) -> bool:
+	var e := field.get_entry(v)
+	return e.occupy == FieldEntry.Occupy.Blank and e.attack_hint == FieldEntry.AttackHint.Blank
