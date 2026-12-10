@@ -1,31 +1,68 @@
 ## Autoload (TurnSys)
 extends Node
 
+##
+## This should be main loop for the game
+##
+## << Turn >>
+##
+## 	(game start)
+##	1. initial_setting
+##
+## 		2. wave_plan
+##
+## 		4. pre_turn (generate foes)
+## 		5. start_turn
+## 			(perform turn)
+## 		6. end_turn
+## 			(topnii countdown start) -> (goto (2))
+##
+
+signal initial_setting
+
+signal foe_plan
+signal foe_spawn
+
 signal pre_turn		# ie. spawn enemies
-signal start_turn	# acturally conduct the turn
+signal start_turn	# cnt up, acturally conduct the turn
+signal _end_turn_internal
 signal end_turn
 
-signal update_wave
+signal topnii_start
+signal topnii_end
+
+signal hud_update_wave
 
 var wave := 0
 var cnt := 0
 var running := false
 
-## emit from topnii
-func trigger_turn():
-	wave += 1
-	update_wave.emit()
+func _ready() -> void:
+	await get_tree().process_frame
+	game_loop()
 
-	pre_turn.emit()
-	start_turn.emit()
+func game_loop():
+	initial_setting.emit()
 
-	if cnt == 0:
-		push_error("no actor")
-	else:
+	while true:
+		foe_plan.emit()
+		foe_spawn.emit()
+		topnii_start.emit()
+
+		_put('waiting topnii_end')
+		await topnii_end
+
+		hud_update_wave.emit()
+		pre_turn.emit()
+
 		running = true
+		start_turn.emit()
 
-func is_running():
-	return running
+		_put('waiting _end_turn_internal')
+		await _end_turn_internal
+		running = false
+		end_turn.emit()
+
 
 func add_actor():
 	cnt += 1
@@ -33,5 +70,11 @@ func add_actor():
 func end_actor():
 	cnt -= 1
 	if cnt <= 0:
-		end_turn.emit()
-		running = false
+		_end_turn_internal.emit()
+
+func is_running():
+	return running
+
+func _put(s: String):
+	## for debug
+	print('[TurnSys] ',s)

@@ -1,6 +1,8 @@
 extends Node
 class_name ObjectSpawnPlanner
 
+signal plan_attack
+
 const FOE_SPAWN_RANGE_MIN := 7
 const FOE_SPAWN_RANGE_MAX := 10
 
@@ -10,26 +12,20 @@ const FOE_SPAWN_RANGE_MAX := 10
 func _ready() -> void:
 	assert(spawner)
 
-	TurnSys.end_turn.connect(plan)
-
-	await get_tree().process_frame
-	base_spawn()
-	plan()
+	TurnSys.initial_setting.connect(base_spawn)
+	TurnSys.foe_spawn.connect(plan_spawn)
 
 func base_spawn():
+	print('yay')
 	spawner.spawn_topnii(Vector2i.ZERO)
 	spawner.spawn_ally(
 		Vector2i(3, 0),
 		"suriken",
 	)
-
-func plan():
-	plan_attack()
-	plan_spawn()
-
-func plan_attack():
-	## plan existing foes
-	pass
+	spawner.spawn_foe_immediate(
+		Vector2i(-3, -3),
+		"alfa",
+	)
 
 func plan_spawn():
 	## plan of prescribed spawn thing idk

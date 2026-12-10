@@ -3,6 +3,7 @@ class_name Topnii
 
 const ROT := 1.0
 
+signal _countdown_end_internal
 
 @onready var sprocket: Node3D = $SubViewport/Node3D/topnii/Sprocket
 @onready var crank: Node3D = $SubViewport/Node3D/topnii/Crank
@@ -16,16 +17,22 @@ var trans_state := 0
 var last_rot_y := 0.0
 
 var countdown := 11
-
+var run := false
 
 func _ready() -> void:
-	TurnSys.end_turn.connect(func():
-		countdown = 11
-		lbl_update()
+	TurnSys.topnii_start.connect(
+		func():
+			run = true
+			countdown = 11
+			lbl_update()
+
+			await _countdown_end_internal
+			run = false
+			TurnSys.topnii_end.emit()
 	)
 
 func _process(delta: float) -> void:
-	if not TurnSys.is_running():
+	if run:
 		crank.rotate_y(ROT * delta * 2.0 * PI)
 
 		if last_rot_y > 0.0 and crank.rotation.y < 0.0:
@@ -48,7 +55,8 @@ func next_cycle():
 
 	countdown -= 1
 	if countdown == 0:
-		TurnSys.trigger_turn()
+		# countdown end
+		_countdown_end_internal.emit()
 
 	lbl_update()
 

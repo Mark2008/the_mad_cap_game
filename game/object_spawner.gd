@@ -21,6 +21,12 @@ func spawn_ally(off: Vector2i, key: StringName) -> Ally:
 	list.add_ally(n)
 	return n
 
+func spawn_foe_immediate(off: Vector2i, key: StringName) -> Foe:
+	## only use at initial setting
+	var n := _spawn(off, "foe_" + key)
+	list.add_foe(n)
+	return n
+
 func spawn_foe_placeholder(off: Vector2i, key: StringName) -> FoePlaceholder:
 	var n := FoePlaceholder.new()
 	n.spawner = self
@@ -31,7 +37,7 @@ func spawn_foe_placeholder(off: Vector2i, key: StringName) -> FoePlaceholder:
 	return n
 
 func spawn_foe_real(np: FoePlaceholder):
-	var n := _spawn(np.off, np.key)
+	var n := _spawn(np.off, "foe_" + np.key)
 	list.add_foe(n)
 
 ##외부접근금지금지금지금짐ㄱㅁㄴㅇㄹ

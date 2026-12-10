@@ -16,6 +16,8 @@ func _ready() -> void:
 
 	TurnSys.pre_turn.connect(
 		func():
+			var e := field.get_entry(off)
+			e.attack_hint = FieldEntry.AttackHint.Blank
 			spawner.spawn_foe_real(self)
 	)
 
