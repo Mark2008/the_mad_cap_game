@@ -1,8 +1,6 @@
 extends Node
 class_name ObjectSpawnPlanner
 
-signal plan_attack
-
 const FOE_SPAWN_RANGE_MIN := 7
 const FOE_SPAWN_RANGE_MAX := 10
 
