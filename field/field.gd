@@ -84,3 +84,16 @@ static func axial_to_offset(v: Vector2i) -> Vector2i:
 
 static func axial_dist(v: Vector2i) -> int:
 	return max(abs(v.x), abs(v.y), abs(v.x + v.y))
+
+static func range_array(v: Vector2i, r: int) -> Array[Vector2i]:
+	r -= 1
+	var res: Array[Vector2i] = []
+	for i in range(-r, 0):
+		for j in range(-r - i, r + 1):
+			res.append(Vector2i(j, i))
+			print(j, i)
+	for i in range(0, r+1):
+		for j in range(-r, r - i + 1):
+			res.append(Vector2i(j, i))
+
+	return res.map(func(w): return v + w)

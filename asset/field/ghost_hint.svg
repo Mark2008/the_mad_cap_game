@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="400"
+   width="500"
    height="100"
-   viewBox="0 0 105.83333 26.458333"
+   viewBox="0 0 132.29166 26.458333"
    version="1.1"
    id="svg1"
    sodipodi:docname="ghost_hint.svg"
@@ -24,9 +24,9 @@
      inkscape:deskcolor="#505050"
      inkscape:document-units="px"
      showgrid="false"
-     inkscape:zoom="1.5347385"
-     inkscape:cx="360.32196"
-     inkscape:cy="26.063071"
+     inkscape:zoom="1.085224"
+     inkscape:cx="234.05306"
+     inkscape:cy="-71.874561"
      inkscape:window-width="1920"
      inkscape:window-height="1057"
      inkscape:window-x="-8"
@@ -82,5 +82,14 @@
        id="rect9"
        style="fill:#ffbbbb;fill-opacity:0.648562;stroke-width:0.148179;stroke-linecap:round;stroke-linejoin:round;-inkscape-stroke:none"
        d="M 89.938459,6.8597876 V 14.01904 h 5.33141 V 6.8597876 Z m 2.66605,8.7477864 a 2.6656954,1.9954294 0 0 0 -2.66605,1.995744 2.6656954,1.9954294 0 0 0 2.66605,1.995227 2.6656954,1.9954294 0 0 0 2.66536,-1.995227 2.6656954,1.9954294 0 0 0 -2.66536,-1.995744 z" />
+    <path
+       id="path9"
+       style="fill:#d30000;fill-opacity:1;stroke:none;stroke-width:0.374178;stroke-linecap:round;stroke-linejoin:round"
+       d="M 119.0625,0 105.83333,6.6145831 V 19.84375 l 13.22917,6.614583 13.22916,-6.614583 V 6.6145831 Z"
+       sodipodi:nodetypes="ccccccc" />
+    <path
+       id="path13"
+       style="fill:#ffbbbb;fill-opacity:0.648562;stroke-width:0.101294;stroke-linecap:round;stroke-linejoin:round;-inkscape-stroke:none"
+       d="m 117.12578,6.8597877 v 4.6044233 l -2.64574,3.76e-4 2.91719,2.960362 a 1.936695,1.2834364 0 0 0 0.0909,0.09236 l 1.57423,1.597508 1.57047,-1.593754 a 1.936695,1.2834364 0 0 0 0.0999,-0.101369 l 2.9123,-2.955481 h -2.64577 V 6.8597877 Z m -2.4723,5.8651593 a 8.2352071,3.7261963 0 0 0 -3.82612,3.147333 8.2352071,3.7261963 0 0 0 8.23533,3.726265 8.2352071,3.7261963 0 0 0 8.23495,-3.726265 8.2352071,3.7261963 0 0 0 -3.82688,-3.147333 l -1.08803,1.104176 a 5.6054769,2.5363183 0 0 1 2.28532,2.043157 5.6054769,2.5363183 0 0 1 -5.60536,2.536488 5.6054769,2.5363183 0 0 1 -5.60573,-2.536488 5.6054769,2.5363183 0 0 1 2.28457,-2.043157 z" />
   </g>
 </svg>

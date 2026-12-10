@@ -6,15 +6,29 @@ class_name ObjectSpawnPlanner
 func _ready() -> void:
 	assert(spawner)
 
+	TurnSys.end_turn.connect(plan)
+
 	await get_tree().process_frame
 	base_spawn()
+	plan()
 
 func base_spawn():
-	spawner.spawn(
-		Vector2i(0, 0),
-		"topnii",
-	)
-	spawner.spawn(
+	spawner.spawn_topnii(Vector2i.ZERO)
+	spawner.spawn_ally(
 		Vector2i(3, 0),
-		"ally_suriken",
+		"suriken",
 	)
+
+func plan():
+	plan_attack()
+	plan_spawn()
+
+func plan_attack():
+	## plan existing foes
+	pass
+
+func plan_spawn():
+	## plan of prescribed spawn thing idk
+
+	## TODO: change strategy
+	pass

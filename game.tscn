@@ -81,5 +81,6 @@ script = ExtResource("9_vef74")
 spawner = NodePath("..")
 metadata/_custom_type_script = "uid://jmy4858tjjyo"
 
-[node name="FoeList" type="Node" parent="." unique_id=896684975]
+[node name="ObjList" type="Node" parent="." unique_id=896684975]
+unique_name_in_owner = true
 script = ExtResource("10_hve3p")
