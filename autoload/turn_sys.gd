@@ -10,10 +10,11 @@ var running := false
 ## emit from topnii
 func trigger_turn():
 	start_turn.emit()
-	running = true
 
 	if cnt == 0:
 		push_error("no actor")
+	else:
+		running = true
 
 func is_running():
 	return running
