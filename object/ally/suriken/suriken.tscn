@@ -203,6 +203,7 @@ animation = &"default"
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gkn4t"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0ctre"]
+graph_offset = Vector2(-108.29903, -187.78941)
 nodes/output/position = Vector2(520, 160)
 nodes/Blend2/node = SubResource("AnimationNodeBlend2_2wssf")
 nodes/Blend2/position = Vector2(121.46517, 177.04572)
@@ -253,4 +254,3 @@ metadata/_custom_type_script = "uid://blcxnk1vucsea"
 
 [node name="TurnAction" type="Node2D" parent="." unique_id=1739185673]
 script = ExtResource("7_6h8gq")
-metadata/_custom_type_script = "uid://c42kuwbkredpb"

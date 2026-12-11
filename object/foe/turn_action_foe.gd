@@ -60,8 +60,6 @@ func random_dir() -> Vector2i:
 	return dd[randi_range(0, 5)]
 
 func random_pursue_dir(axi: Vector2i) -> Vector2i:
-	print('target axi: ', axi)
-	print('my axi: ', get_axi())
 	var _min := INT32_MAX
 	var res = []
 	for d in dd:
@@ -71,7 +69,6 @@ func random_pursue_dir(axi: Vector2i) -> Vector2i:
 			res.clear()
 		if dist == _min:
 			res.append(d)
-	print(res)
 	return res[randi_range(0, len(res) - 1)]
 
 func random_pursue_dir_topnii() -> Vector2i:

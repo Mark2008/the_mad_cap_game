@@ -2,6 +2,8 @@ extends TurnActionFoe
 
 var dir := Vector2i.ZERO
 
+@onready var tree: AnimationTree = get_node("../AnimationTree")
+
 func _on_plan():
 	var a := get_axi()
 	dir = random_pursue_dir_ally_or_topnii()
@@ -17,6 +19,10 @@ func _on_turn_started():
 	auto_attack_execute()
 
 	var tween := create_tween()
+	tree['parameters/TimeSeek/seek_request'] = 0.0
+	tree['parameters/Transition/transition_request'] = "attack"
+	print(tree['parameters/Transition/transition_request'])
+
 	tween.tween_property(
 		parent,
 		"global_position",
@@ -24,5 +30,8 @@ func _on_turn_started():
 		0.3
 	).set_trans(Tween.TRANS_QUAD)
 
+
 	await tween.finished
+	tree['parameters/Transition/transition_request'] = "idle"
+
 	TurnSys.end_actor()
