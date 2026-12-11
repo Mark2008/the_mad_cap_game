@@ -30,8 +30,11 @@ func plan_spawn():
 	## TODO: change strategy
 
 	var to_spawn: Array[StringName] = [
-		"alfa",
+		# "alfa",
 	]
+
+	if to_spawn.is_empty():
+		return
 
 	var topnii_off := spawner.list.get_topnii().get_offset()
 	var topnii_axi := Field.offset_to_axial(topnii_off)

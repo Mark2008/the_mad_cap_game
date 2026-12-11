@@ -4,7 +4,7 @@ var dir := Vector2i.ZERO
 
 func _on_plan():
 	var a := get_axi()
-	dir = random_dir()
+	dir = random_pursue_dir_ally_or_topnii()
 
 	auto_attack_maker(
 		[

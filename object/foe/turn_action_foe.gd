@@ -4,6 +4,7 @@ class_name TurnActionFoe
 
 @onready var parent: Foe = get_parent()
 @onready var field: Field = get_node("/root/Game/%Field")
+@onready var list: ObjList = get_node("/root/Game/%ObjList")
 
 func subscribe():
 	TurnSys.foe_plan.connect(_on_plan)
@@ -37,6 +38,15 @@ func _on_turn_started():
 # helpers
 # axi coord is cool so
 
+const dd := [
+	Vector2i(0, -1),
+	Vector2i(1, -1),
+	Vector2i(-1, 0),
+	Vector2i(1, 0),
+	Vector2i(-1, 1),
+	Vector2i(0, 1),
+]
+
 func get_axi() -> Vector2i:
 	return Field.offset_to_axial(parent.get_offset())
 
@@ -47,20 +57,59 @@ func is_attack_blank(a: Vector2i) -> bool:
 
 
 func random_dir() -> Vector2i:
-	#아니썅왜0~5임
-	match randi_range(0,5):
-		0: return Vector2i(0, -1)
-		1: return Vector2i(1, -1)
-		2: return Vector2i(-1, 0)
-		3: return Vector2i(1, 0)
-		4: return Vector2i(-1, 1)
-		5: return Vector2i(0, 1)
-		_:
-			@warning_ignore("unreachable_pattern")
-			assert(false, 'unreachable')
-			return Vector2i.ZERO
+	return dd[randi_range(0, 5)]
 
+func random_pursue_dir(axi: Vector2i) -> Vector2i:
+	print('target axi: ', axi)
+	print('my axi: ', get_axi())
+	var _min := INT32_MAX
+	var res = []
+	for d in dd:
+		var dist := Field.axial_dist(get_axi() + d - axi)
+		if dist < _min:
+			_min = dist
+			res.clear()
+		if dist == _min:
+			res.append(d)
+	print(res)
+	return res[randi_range(0, len(res) - 1)]
 
+func random_pursue_dir_topnii() -> Vector2i:
+	var axi := list.get_topnii().get_axial()
+	return random_pursue_dir(axi)
+
+func random_pursue_dir_ally_or_topnii() -> Vector2i:
+	var axi := closest_ally_or_topnii().get_axial()
+	return random_pursue_dir(axi)
+
+func random_pursue_dir_ally() -> Vector2i:
+	var axi := closest_ally().get_axial()
+	return random_pursue_dir(axi)
+
+func closest_ally() -> Ally:
+	var _min := INT32_MAX
+	var res = []
+	for ally in list.get_allies():
+		var dist := Field.axial_dist(get_axi() - ally.get_axial())
+		if dist < _min:
+			_min = dist
+			res.clear()
+		if dist == _min:
+			res.append(ally)
+	return res[randi_range(0, len(res) - 1)]
+
+func closest_ally_or_topnii() -> FObj:
+	var topnii := list.get_topnii()
+	var ally := closest_ally()
+	var d_topnii := Field.axial_dist(topnii.get_axial() - get_axi())
+	var d_ally := Field.axial_dist(ally.get_axial() - get_axi())
+
+	if d_topnii == d_ally:
+		return [ally, topnii][randi_range(0, 1)]
+	elif d_topnii > d_ally:
+		return ally
+	else:
+		return topnii
 
 #region attack
 
