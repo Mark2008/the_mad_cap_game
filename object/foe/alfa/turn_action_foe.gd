@@ -35,7 +35,7 @@ func _on_turn_started():
 	).set_trans(Tween.TRANS_QUAD)
 
 
+	print('roll start')
 	await tween.finished
 	tree['parameters/Transition/transition_request'] = "idle"
-
-	TurnSys.end_actor()
+	print('roll end')

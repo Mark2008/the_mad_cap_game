@@ -34,8 +34,9 @@ signal topnii_end
 
 signal hud_update_wave
 
+var actors: Dictionary[Node, bool] = {}
+
 var wave := 0
-var cnt := 0
 var running := false
 
 func _ready() -> void:
@@ -61,21 +62,21 @@ func game_loop():
 		start_turn.emit()
 
 		_put('waiting _end_turn_internal')
-		if cnt > 0: # dont need condition future
+		if not actors.is_empty(): # dont need condition future
 			await _end_turn_internal
 		running = false
 		end_turn.emit()
 
 
-func add_actor():
-	cnt += 1
-	_put('add actor')
+func add_actor(n: Node):
+	actors[n] = true
+	_put('add actor ' + str(n))
 
-func end_actor():
-	cnt -= 1
-	_put('current cnt: '+ str(cnt))
-	if cnt <= 0:
-		cnt = 0
+func end_actor(n: Node):
+	if actors.has(n):
+		actors.erase(n)
+	_put('end actor ' + str(n) + ", actors left: " + str(len(actors)))
+	if actors.is_empty():
 		_end_turn_internal.emit()
 
 func is_running():

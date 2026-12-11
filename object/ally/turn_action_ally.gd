@@ -2,8 +2,16 @@ extends Node2D
 class_name TurnActionAlly
 
 func subscribe():
-	TurnSys.assign.connect(TurnSys.add_actor)
-	TurnSys.start_turn.connect(_on_turn_started)
+	TurnSys.assign.connect(add_actor)
+	TurnSys.start_turn.connect(
+		func():
+			await _on_turn_started()
+			TurnSys.end_actor(get_parent())
+	)
+
+func add_actor():
+	# should not be lambda
+	TurnSys.add_actor(get_parent())
 
 func _ready() -> void:
 	## dont override this
