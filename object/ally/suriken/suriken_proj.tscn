@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bck2yp8rta0f2"]
+
+[ext_resource type="Texture2D" uid="uid://c0wm80cxb3eib" path="res://asset/characters.svg" id="1_5us1k"]
+[ext_resource type="Script" uid="uid://dkx26bqksnbod" path="res://object/ally/suriken/suriken_proj.gd" id="1_u1pey"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
+atlas = ExtResource("1_5us1k")
+region = Rect2(150, 0, 150, 150)
+
+[node name="SurikenProj" type="Node2D" unique_id=600586744]
+script = ExtResource("1_u1pey")
+metadata/_custom_type_script = "uid://dkx26bqksnbod"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1013368065]
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_0ctre")

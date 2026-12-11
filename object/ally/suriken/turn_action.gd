@@ -1,4 +1,9 @@
 extends TurnActionAlly
 
+@onready var tree: AnimationTree = get_node("../AnimationTree")
+
 func _on_turn_started():
-	pass
+	tree["parameters/transition/transition_request"] = "attack"
+	tree["parameters/TimeSeek/seek_request"] = 0.0
+
+	await get_tree().create_timer(0.33).timeout

@@ -22,6 +22,7 @@ signal initial_setting
 
 signal foe_plan
 signal foe_spawn
+signal ally_plan
 
 signal pre_turn		# ie. spawn enemies
 signal assign
@@ -49,6 +50,7 @@ func game_loop():
 	while true:
 		foe_plan.emit()
 		foe_spawn.emit()
+		ally_plan.emit()
 		topnii_start.emit()
 
 		_put('waiting topnii_end')

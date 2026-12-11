@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://dqlxplsy7jjn2" path="res://object/foe/alfa/foe_alfa.tscn" id="8_j5wjh"]
 [ext_resource type="Script" uid="uid://jmy4858tjjyo" path="res://game/object_spawn_planner.gd" id="9_vef74"]
 [ext_resource type="Script" uid="uid://bisiyg204lpfw" path="res://object/foe/foe_list.gd" id="10_hve3p"]
+[ext_resource type="Script" uid="uid://xmy0csfkw0r5" path="res://object/ally/attack_planner.gd" id="12_iotsf"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_n4st5"]
 font = ExtResource("1_j5wjh")
@@ -84,3 +85,8 @@ metadata/_custom_type_script = "uid://jmy4858tjjyo"
 [node name="ObjList" type="Node" parent="." unique_id=896684975]
 unique_name_in_owner = true
 script = ExtResource("10_hve3p")
+
+[node name="AllyAttackPlanner" type="Node" parent="." unique_id=1848117564]
+unique_name_in_owner = true
+script = ExtResource("12_iotsf")
+metadata/_custom_type_script = "uid://xmy0csfkw0r5"

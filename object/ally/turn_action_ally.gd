@@ -1,6 +1,8 @@
 extends Node2D
 class_name TurnActionAlly
 
+@onready var planner: AllyAttackPlanner = get_node("/root/Game/AttackPlanner")
+
 func subscribe():
 	TurnSys.assign.connect(add_actor)
 	TurnSys.start_turn.connect(
@@ -27,3 +29,7 @@ func _on_turn_started():
 	## abstract
 	## implement thsi
 	pass
+
+# helper
+func get_target() -> Foe:
+	return planner.query(get_parent())
