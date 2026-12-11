@@ -11,3 +11,6 @@ func _ready() -> void:
 
 	drag_cmp.drag_start.connect(dotted_circle.advent)
 	drag_cmp.drag_end.connect(dotted_circle.fade)
+
+func _die_fx():
+	pass

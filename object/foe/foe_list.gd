@@ -18,7 +18,7 @@ func get_topnii() -> Topnii:
 func add_ally(a: Ally):
 	allies.append(a)
 
-func remove_allie(a: Ally):
+func remove_ally(a: Ally):
 	allies.erase(a)
 
 func get_allies() -> Array[Ally]:

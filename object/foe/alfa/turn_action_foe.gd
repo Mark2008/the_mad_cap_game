@@ -14,9 +14,13 @@ func _on_plan():
 			a + dir * 2,
 		], HINT_BODY
 	)
+	print('A', a)
+	print('g', parent.global_position)
 
 func _on_turn_started():
 	auto_attack_execute()
+	print('B', get_axi())
+	print('g', parent.global_position)
 
 	var tween := create_tween()
 	tree['parameters/TimeSeek/seek_request'] = 0.0

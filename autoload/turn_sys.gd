@@ -24,6 +24,7 @@ signal foe_plan
 signal foe_spawn
 
 signal pre_turn		# ie. spawn enemies
+signal assign
 signal start_turn	# cnt up, acturally conduct the turn
 signal _end_turn_internal
 signal end_turn
@@ -55,6 +56,7 @@ func game_loop():
 		hud_update_wave.emit()
 		pre_turn.emit()
 
+		assign.emit()
 		running = true
 		start_turn.emit()
 
@@ -73,6 +75,7 @@ func end_actor():
 	cnt -= 1
 	_put('current cnt: '+ str(cnt))
 	if cnt <= 0:
+		cnt = 0
 		_end_turn_internal.emit()
 
 func is_running():

@@ -45,12 +45,12 @@ func get_entry(c: Vector2i) -> FieldEntry:
 		return e
 	return data[c]
 
-func pop_entry(c: Vector2i) -> FieldEntry:
-	if not data.has(c):
-		return null
-	var e := data[c]
-	data.erase(c)
-	return e
+# func pop_entry(c: Vector2i) -> FieldEntry:
+# 	if not data.has(c):
+# 		return null
+# 	var e := data[c]
+# 	data.erase(c)
+# 	return e
 
 func update(c: Vector2i):
 	if not data.has(c):

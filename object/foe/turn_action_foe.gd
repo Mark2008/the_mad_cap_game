@@ -8,10 +8,8 @@ class_name TurnActionFoe
 
 func subscribe():
 	TurnSys.foe_plan.connect(_on_plan)
-	TurnSys.start_turn.connect(func():
-		TurnSys.add_actor()
-		_on_turn_started()
-	)
+	TurnSys.assign.connect(TurnSys.add_actor)
+	TurnSys.start_turn.connect(_on_turn_started)
 
 
 func _ready() -> void:
@@ -48,7 +46,7 @@ const dd := [
 ]
 
 func get_axi() -> Vector2i:
-	return Field.offset_to_axial(parent.get_offset())
+	return parent.get_axial()
 
 func is_attack_blank(a: Vector2i) -> bool:
 	var e := field.get_entry(Field.axial_to_offset(a))
@@ -84,6 +82,9 @@ func random_pursue_dir_ally() -> Vector2i:
 	return random_pursue_dir(axi)
 
 func closest_ally() -> Ally:
+	if list.get_allies().is_empty():
+		return null
+
 	var _min := INT32_MAX
 	var res = []
 	for ally in list.get_allies():
@@ -98,6 +99,8 @@ func closest_ally() -> Ally:
 func closest_ally_or_topnii() -> FObj:
 	var topnii := list.get_topnii()
 	var ally := closest_ally()
+	if not ally:
+		return topnii
 	var d_topnii := Field.axial_dist(topnii.get_axial() - get_axi())
 	var d_ally := Field.axial_dist(ally.get_axial() - get_axi())
 
@@ -117,6 +120,7 @@ const HINT_SPAWN = FieldEntry.AttackHint.Spawn
 
 var auto_attack_o: Array[Vector2i] = []
 func auto_attack_maker(a_s: Array[Vector2i], hint: FieldEntry.AttackHint):
+	auto_attack_o.clear()
 	for a in a_s:
 		var o := Field.axial_to_offset(a)
 		var e := field.get_entry(o)
