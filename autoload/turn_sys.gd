@@ -67,9 +67,11 @@ func game_loop():
 
 func add_actor():
 	cnt += 1
+	_put('add actor')
 
 func end_actor():
 	cnt -= 1
+	_put('current cnt: '+ str(cnt))
 	if cnt <= 0:
 		_end_turn_internal.emit()
 

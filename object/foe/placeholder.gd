@@ -18,7 +18,9 @@ func _ready() -> void:
 		func():
 			var e := field.get_entry(off)
 			e.attack_hint = FieldEntry.AttackHint.Blank
+			field.update(off)
 			spawner.spawn_foe_real(self)
+			queue_free()
 	)
 
 	# apply hint

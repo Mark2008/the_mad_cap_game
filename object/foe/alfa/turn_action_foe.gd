@@ -23,3 +23,6 @@ func _on_turn_started():
 		field.offset_to_global(Field.axial_to_offset(get_axi() + dir * 2)),
 		0.3
 	).set_trans(Tween.TRANS_QUAD)
+
+	await tween.finished
+	TurnSys.end_actor()
