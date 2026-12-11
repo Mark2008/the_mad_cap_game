@@ -9,6 +9,12 @@ class_name Field
 
 var data: Dictionary[Vector2i, FieldEntry] = {}
 
+
+func _ready() -> void:
+	ground_lyr.clear()
+	occupy_hint_lyr.clear()
+	attack_hint_lyr.clear()
+
 func _process(delta: float) -> void:
 	if not TurnSys.is_running():
 		process_drag_start()

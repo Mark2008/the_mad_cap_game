@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cmsiq3fyuerak"]
+[gd_scene format=4 uid="uid://cmsiq3fyuerak"]
 
 [ext_resource type="Script" uid="uid://t3djpyq3irib" path="res://field/field.gd" id="1_esrug"]
 [ext_resource type="Texture2D" uid="uid://b7wbr15nxakof" path="res://asset/field/tilemap.svg" id="2_qlkjr"]
@@ -76,18 +76,65 @@ _data = {
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lc2xo"]
 animation = &"flicker"
 
-[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_215e1"]
-
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_7sc4i"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0ctre"]
+graph_offset = Vector2(-185.12202, -102.96412)
 nodes/output/position = Vector2(480, 160)
-nodes/Blend2/node = SubResource("AnimationNodeBlend2_215e1")
-nodes/Blend2/position = Vector2(80, 40)
-nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_7sc4i")
-nodes/TimeScale/position = Vector2(240, 280)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_lc2xo")
 nodes/Animation/position = Vector2(2.1160555, 342.5842)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_7sc4i")
+nodes/TimeScale/position = Vector2(240, 280)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="Animation" id="Animation_qlkjr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.5718092)]
+}
+
+[sub_resource type="Animation" id="Animation_2k2t5"]
+resource_name = "flicker"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.69411767), Color(1, 1, 1, 0.8392157)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xuf3d"]
+_data = {
+&"RESET": SubResource("Animation_qlkjr"),
+&"flicker": SubResource("Animation_2k2t5")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qlkjr"]
+animation = &"flicker"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_qlkjr"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fxc4e"]
+graph_offset = Vector2(-529.24506, 74.01977)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_qlkjr")
+nodes/TimeScale/position = Vector2(57.81404, 164.4792)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_qlkjr")
+nodes/Animation/position = Vector2(-253.9216, 212.4131)
 node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
 
 [node name="Field" type="Node2D" unique_id=205835155]
@@ -110,12 +157,20 @@ libraries/ = SubResource("AnimationLibrary_iotsf")
 [node name="AnimationTree" type="AnimationTree" parent="OccupyHintLyr" unique_id=732131500]
 tree_root = SubResource("AnimationNodeBlendTree_0ctre")
 anim_player = NodePath("../AnimationPlayer")
-parameters/Blend2/blend_amount = 0.0
 parameters/TimeScale/scale = 2.0
 
 [node name="AttackHintLyr" type="TileMapLayer" parent="." unique_id=1469114936]
 modulate = Color(1, 1, 1, 0.5718092)
+tile_map_data = PackedByteArray("AAD/////AQAEAAAAAAAAAAAAAQAEAAAAAAAAAAEAAQAEAAAAAAABAAEAAQAEAAAAAAABAAAAAQAEAAAAAAACAAAAAQAEAAAAAAABAP//AQAEAAAAAAAAAP//AQAEAAAAAAD//wAAAQAEAAAAAAD//wEAAQAEAAAAAAAAAAIAAQAEAAAAAAABAAIAAQAEAAAAAAA=")
 tile_set = SubResource("TileSet_0ctre")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AttackHintLyr" unique_id=147157193]
+libraries/ = SubResource("AnimationLibrary_xuf3d")
+
+[node name="AnimationTree" type="AnimationTree" parent="AttackHintLyr" unique_id=1116179421]
+tree_root = SubResource("AnimationNodeBlendTree_fxc4e")
+anim_player = NodePath("../AnimationPlayer")
+parameters/TimeScale/scale = 2.0
 
 [node name="FieldInfiniteScroller" type="Node" parent="." unique_id=1890305894]
 script = ExtResource("3_qlkjr")
