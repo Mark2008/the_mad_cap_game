@@ -1,7 +1,7 @@
 extends FObj
 class_name Topnii
 
-const ROT := 1.0
+const ROT := 3.0
 
 signal _countdown_end_internal
 
@@ -38,6 +38,10 @@ func _process(delta: float) -> void:
 		if last_rot_y > 0.0 and crank.rotation.y < 0.0:
 			next_cycle()
 		last_rot_y = crank.rotation.y
+
+
+func damage(_d: int):
+	print(self, '게임터져야함')
 
 func next_cycle():
 	var tween := create_tween()

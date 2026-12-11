@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dbbhfsnv5xyet" path="res://asset/foes.svg" id="1_7f7te"]
 [ext_resource type="Script" uid="uid://bni3lanlvccrr" path="res://object/foe/alfa/foe_alfa.gd" id="1_k7gme"]
+[ext_resource type="Script" uid="uid://rosgp2ot7s34" path="res://object/foe/alfa/turn_action_foe.gd" id="3_mxs4x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
 atlas = ExtResource("1_7f7te")
@@ -15,3 +16,6 @@ metadata/_custom_type_script = "uid://c7m245ljhxxun"
 position = Vector2(1, -14)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_0ctre")
+
+[node name="TurnActionFoe" type="Node2D" parent="." unique_id=2082654418]
+script = ExtResource("3_mxs4x")

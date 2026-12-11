@@ -14,7 +14,6 @@ func _ready() -> void:
 	TurnSys.foe_spawn.connect(plan_spawn)
 
 func base_spawn():
-	print('yay')
 	spawner.spawn_topnii(Vector2i.ZERO)
 	spawner.spawn_ally(
 		Vector2i(3, 0),
