@@ -7,3 +7,5 @@ func _on_turn_started():
 	tree["parameters/TimeSeek/seek_request"] = 0.0
 
 	await get_parent().throw_suriken_end
+
+	tree["parameters/transition/transition_request"] = "idle"
