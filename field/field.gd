@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 		process_drag_start()
 
 func process_drag_start():
-	if Input.is_action_just_pressed("MLB"):
+	if InputManager.just_pressed("MLB"):
 		var off := global_to_offset(get_global_mouse_position())
 		var e := get_entry(off)
 		if e and e.node:

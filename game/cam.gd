@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 	zoom.x += (zoom_target - zoom.x) / ZOOM_FACTOR
 	zoom.y = zoom.x
 
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE):
+	if InputManager.pressed("MMB"):
 		if mouse_middle_before:
 			position -= (get_viewport().get_mouse_position() - mouse_middle_pos) / zoom.x
 		mouse_middle_before = true

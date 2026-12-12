@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bsilbew7p72pk"]
+
+[ext_resource type="Texture2D" uid="uid://br6iii38s23md" path="res://game/hud/card_texture/baz.tres" id="1_jnl1e"]
+[ext_resource type="Texture2D" uid="uid://d04ji7dkodlfy" path="res://asset/icon.svg" id="2_jnl1e"]
+[ext_resource type="Script" uid="uid://brd2glavy66b5" path="res://game/hud/card.gd" id="2_rhimt"]
+[ext_resource type="FontFile" uid="uid://dvf2upidadgf3" path="res://asset/font/Montserrat-Black.ttf" id="3_rhimt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
+atlas = ExtResource("2_jnl1e")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="LabelSettings" id="LabelSettings_uay8u"]
+font = ExtResource("3_rhimt")
+font_size = 15
+
+[node name="Card" type="TextureRect" unique_id=761003325]
+custom_minimum_size = Vector2(0, 100)
+offset_right = 80.0
+offset_bottom = 100.0
+texture = ExtResource("1_jnl1e")
+expand_mode = 3
+stretch_mode = 4
+script = ExtResource("2_rhimt")
+metadata/_custom_type_script = "uid://brd2glavy66b5"
+
+[node name="CoinTex" type="TextureRect" parent="." unique_id=1312296615]
+custom_minimum_size = Vector2(0, 16)
+custom_maximum_size = Vector2(-1, 20)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 24.0
+offset_bottom = 23.0
+texture = SubResource("AtlasTexture_0ctre")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="PriceLbl" type="Label" parent="." unique_id=1694077032]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 5.0
+offset_right = 59.0
+offset_bottom = 31.0
+size_flags_horizontal = 0
+text = "123"
+label_settings = SubResource("LabelSettings_uay8u")

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://p6vko1lgr3vw"]
+
+[ext_resource type="Script" uid="uid://d20cke7qmxenx" path="res://object/ally/ally.gd" id="1_2oec8"]
+[ext_resource type="Texture2D" uid="uid://c0wm80cxb3eib" path="res://asset/characters.svg" id="2_3rx5r"]
+[ext_resource type="PackedScene" uid="uid://rt78ql41q4ms" path="res://misc/dotted_circle.tscn" id="3_ttyhy"]
+[ext_resource type="Script" uid="uid://b6uisn434b825" path="res://object/ally/drag_cmp.gd" id="4_0otku"]
+[ext_resource type="Script" uid="uid://blcxnk1vucsea" path="res://misc/target_follow.gd" id="5_0otku"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
+atlas = ExtResource("2_3rx5r")
+region = Rect2(0, 300, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rhqg"]
+atlas = ExtResource("2_3rx5r")
+region = Rect2(150, 300, 150, 150)
+
+[node name="Baz" type="Node2D" unique_id=248411286]
+script = ExtResource("1_2oec8")
+metadata/_custom_type_script = "uid://d20cke7qmxenx"
+
+[node name="N" type="Node2D" parent="." unique_id=1062829232]
+position = Vector2(1, -21)
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="N" unique_id=1069794162]
+z_index = 1
+texture = SubResource("AtlasTexture_0ctre")
+
+[node name="Sprite2D2" type="Sprite2D" parent="N" unique_id=634652148]
+texture = SubResource("AtlasTexture_3rhqg")
+
+[node name="DottedCircle3" parent="." unique_id=1701192853 instance=ExtResource("3_ttyhy")]
+z_index = -1
+scale = Vector2(0.32563612, 0.3277523)
+
+[node name="DragCmp" type="Area2D" parent="." unique_id=2077121936 node_paths=PackedStringArray("target_follow")]
+script = ExtResource("4_0otku")
+target_follow = NodePath("../Target")
+metadata/_custom_type_script = "uid://b6uisn434b825"
+
+[node name="Target" type="Marker2D" parent="." unique_id=866602737]
+script = ExtResource("5_0otku")
+metadata/_custom_type_script = "uid://blcxnk1vucsea"

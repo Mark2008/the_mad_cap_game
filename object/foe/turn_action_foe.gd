@@ -45,7 +45,6 @@ func _on_turn_started():
 	pass
 
 func _on_killed():
-	print('지워')
 	remove_occupy()
 	auto_attack_clear()
 	queue_free()
@@ -141,7 +140,6 @@ const HINT_SPAWN = FieldEntry.AttackHint.Spawn
 
 var auto_attack_o: Array[Vector2i] = []
 func auto_attack_maker(a_s: Array[Vector2i], hint: FieldEntry.AttackHint):
-	print('새로만듦')
 	auto_attack_o.clear()
 	for a in a_s:
 		var o := Field.axial_to_offset(a)

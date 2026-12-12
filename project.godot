@@ -17,6 +17,7 @@ config/icon="uid://d0xcbigmhckxs"
 
 [autoload]
 
+InputManager="*uid://5kpmuywfkneb"
 TurnSys="*uid://bbo1ifktevit3"
 
 [display]

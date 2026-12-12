@@ -50,7 +50,7 @@ func _process(delta: float) -> void:
 	# if Input.is_action_just_pressed("MLB") and mouse_in:
 	# 	drag_start_f()
 
-	if Input.is_action_just_released("MLB"):
+	if InputManager.just_released("MLB"):
 		end_drag()
 
 func end_drag():
