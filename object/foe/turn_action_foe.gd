@@ -7,7 +7,11 @@ class_name TurnActionFoe
 @onready var list: ObjList = get_node("/root/Game/%ObjList")
 
 func subscribe():
-	TurnSys.foe_plan.connect(_on_plan)
+	TurnSys.foe_plan.connect(
+		func():
+			if not is_queued_for_deletion():
+				_on_plan()
+	)
 	TurnSys.assign.connect(add_actor)
 	TurnSys.start_turn.connect(
 		func():
@@ -41,6 +45,7 @@ func _on_turn_started():
 	pass
 
 func _on_killed():
+	print('지워')
 	remove_occupy()
 	auto_attack_clear()
 	queue_free()
@@ -136,6 +141,7 @@ const HINT_SPAWN = FieldEntry.AttackHint.Spawn
 
 var auto_attack_o: Array[Vector2i] = []
 func auto_attack_maker(a_s: Array[Vector2i], hint: FieldEntry.AttackHint):
+	print('새로만듦')
 	auto_attack_o.clear()
 	for a in a_s:
 		var o := Field.axial_to_offset(a)

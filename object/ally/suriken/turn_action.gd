@@ -6,4 +6,4 @@ func _on_turn_started():
 	tree["parameters/transition/transition_request"] = "attack"
 	tree["parameters/TimeSeek/seek_request"] = 0.0
 
-	await get_tree().create_timer(0.33).timeout
+	await get_parent().throw_suriken_end

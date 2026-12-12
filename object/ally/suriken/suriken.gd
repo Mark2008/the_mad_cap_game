@@ -1,6 +1,8 @@
 extends Ally
 
 
+signal throw_suriken_end
+
 @onready var PROJ = preload("uid://bck2yp8rta0f2")
 @onready var game: Node2D = get_node("/root/Game")
 @onready var plan: AllyAttackPlanner = get_node("/root/Game/%AllyAttackPlanner")
@@ -27,3 +29,5 @@ func throw_suriken():
 	var target := plan.query(self)
 	game.add_child(n)
 	await n.launch(global_position, target)
+
+	throw_suriken_end.emit()

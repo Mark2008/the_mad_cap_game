@@ -7,11 +7,9 @@ signal killed
 @export var hp: Hp
 
 func _ready() -> void:
-	print('적은 생성되다!!')
 	## DO NOT OVERRIDE
 	hp.depleted.connect(
 		func():
-			print('뒤짐')
 			killed.emit()
 			_kill_data()
 			await _die_fx()

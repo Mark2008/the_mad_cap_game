@@ -33,8 +33,6 @@ func _on_turn_started():
 		0.3
 	).set_trans(Tween.TRANS_QUAD)
 
-	print('공격시작함', parent)
 	await tween.finished
-	print('공격끝남')
 	make_occupy()
 	tree['parameters/Transition/transition_request'] = "idle"
