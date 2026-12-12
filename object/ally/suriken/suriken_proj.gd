@@ -1,7 +1,7 @@
 extends Projectile
 
 
-func launch(from: Vector2, to_node: Node2D):
+func _on_launch(from: Vector2, to_node: Node2D):
 	var tween := create_tween()
 	tween.tween_method(
 		func (t: float): global_position = from.lerp(to_node.global_position, t),
@@ -11,5 +11,3 @@ func launch(from: Vector2, to_node: Node2D):
 	)
 
 	await tween.finished
-
-	queue_free()
