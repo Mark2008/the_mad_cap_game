@@ -9,8 +9,6 @@
 [sub_resource type="Resource" id="Resource_nmhfp"]
 resource_local_to_scene = true
 script = ExtResource("2_hymqa")
-m = 1
-v = 1
 metadata/_custom_type_script = "uid://dchimdx2dds0s"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6h8gq"]
@@ -289,7 +287,6 @@ input_2/break_loop_at_end = false
 input_2/reset = true
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0ctre"]
-graph_offset = Vector2(-318.28406, 45.59395)
 nodes/output/position = Vector2(800, 240)
 nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_nmhfp")
 nodes/TimeScale/position = Vector2(114.87606, 177.686)

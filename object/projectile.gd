@@ -6,7 +6,8 @@ class_name Projectile
 
 func launch(from: Vector2, to_node: FObj):
 	await _on_launch(from, to_node)
-	to_node.damage(dmg)
+	if to_node:
+		to_node.damage(dmg)
 	_kill_data()
 	_kill_fx()
 	queue_free()

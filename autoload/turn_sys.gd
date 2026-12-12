@@ -1,22 +1,13 @@
 ## Autoload (TurnSys)
 extends Node
 
-##
-## This should be main loop for the game
-##
-## << Turn >>
-##
-## 	(game start)
-##	1. initial_setting
-##
-## 		2. wave_plan
-##
-## 		4. pre_turn (generate foes)
-## 		5. start_turn
-## 			(perform turn)
-## 		6. end_turn
-## 			(topnii countdown start) -> (goto (2))
-##
+enum Phase {
+	User,
+	Run,
+	Other,
+}
+
+var phase := Phase.Other
 
 signal initial_setting
 
@@ -49,13 +40,16 @@ func game_loop():
 	initial_setting.emit()
 
 	while true:
+		phase = Phase.Other
 		foe_plan.emit()
 		foe_spawn.emit()
 		ally_plan.emit()
 		topnii_start.emit()
 
+		phase = Phase.User
 		await topnii_end
 
+		phase = Phase.Run
 		wave += 1
 		hud_update_wave.emit()
 
@@ -67,6 +61,7 @@ func game_loop():
 			await _end_turn_internal
 		running = false
 		end_turn.emit()
+		phase = Phase.Other
 
 		foe_spawn_forreal.emit()
 
@@ -88,3 +83,6 @@ func is_running():
 func _put(s: String):
 	## for debug
 	print('[TurnSys] ',s)
+
+func get_phase() -> Phase:
+	return phase

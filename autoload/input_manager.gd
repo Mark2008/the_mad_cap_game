@@ -14,7 +14,6 @@ func just_pressed(inp: StringName) -> bool:
 		return false
 
 	if not inputs.has(inp):
-		inputs[inp] = true
 		return true
 
 	return false
@@ -24,10 +23,12 @@ func pressed(inp: StringName) -> bool:
 		return false
 
 	if not inputs.has(inp):
-		inputs[inp] = true
 		return true
 
 	return false
 
 func just_released(inp: StringName) -> bool:
 	return Input.is_action_just_released(inp)
+
+func lock(inp: StringName):
+	inputs[inp] = true

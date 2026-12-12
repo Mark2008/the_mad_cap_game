@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://cd6m7bplt88dt"]
+
+[ext_resource type="Script" uid="uid://vwe2i81v65c2" path="res://game/hud/hud.gd" id="1_1bgfu"]
+[ext_resource type="FontFile" uid="uid://dvf2upidadgf3" path="res://asset/font/Montserrat-Black.ttf" id="2_1g6x1"]
+[ext_resource type="Texture2D" uid="uid://c1hvvg3bnvpug" path="res://asset/logo_white.svg" id="3_p3cut"]
+[ext_resource type="Texture2D" uid="uid://d04ji7dkodlfy" path="res://asset/icon.svg" id="4_2hx6d"]
+[ext_resource type="Script" uid="uid://do1lmwf7ycacw" path="res://game/hud/cards.gd" id="5_i44qb"]
+[ext_resource type="Script" uid="uid://bno8gw88ods52" path="res://game/hud/card_data.gd" id="6_kybga"]
+[ext_resource type="Texture2D" uid="uid://br6iii38s23md" path="res://game/hud/card_texture/baz.tres" id="7_g2385"]
+[ext_resource type="Texture2D" uid="uid://brg6iu20tgtvs" path="res://game/hud/card_texture/bomber.tres" id="8_xv2an"]
+[ext_resource type="Texture2D" uid="uid://bqqmerefuk87i" path="res://game/hud/card_texture/suriken.tres" id="9_aivx6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n4st5"]
+font = ExtResource("2_1g6x1")
+font_size = 20
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
+atlas = ExtResource("4_2hx6d")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="Resource" id="Resource_rvswv"]
+script = ExtResource("6_kybga")
+texture = ExtResource("7_g2385")
+price = 8
+metadata/_custom_type_script = "uid://bno8gw88ods52"
+
+[sub_resource type="Resource" id="Resource_e8heu"]
+script = ExtResource("6_kybga")
+texture = ExtResource("8_xv2an")
+price = 7
+metadata/_custom_type_script = "uid://bno8gw88ods52"
+
+[sub_resource type="Resource" id="Resource_80cx4"]
+script = ExtResource("6_kybga")
+texture = ExtResource("9_aivx6")
+price = 5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sc4i"]
+atlas = ExtResource("4_2hx6d")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="LabelSettings" id="LabelSettings_80cx4"]
+font = ExtResource("2_1g6x1")
+font_size = 10
+
+[node name="HUD" type="CanvasLayer" unique_id=1446129431]
+process_priority = 5
+script = ExtResource("1_1bgfu")
+
+[node name="WaveLbl" type="Label" parent="." unique_id=941488397]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 69.0
+offset_bottom = 33.0
+text = "Wave 0"
+label_settings = SubResource("LabelSettings_n4st5")
+metadata/_edit_use_anchors_ = true
+
+[node name="Logo" type="TextureRect" parent="." unique_id=1499352885]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -87.0
+offset_right = 162.0
+offset_bottom = 63.0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_p3cut")
+
+[node name="H" type="HBoxContainer" parent="." unique_id=2040405781]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 50.0
+grow_horizontal = 0
+alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="H" unique_id=418419245]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_0ctre")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLbl" type="Label" parent="H" unique_id=917315012]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "123"
+label_settings = SubResource("LabelSettings_n4st5")
+horizontal_alignment = 2
+
+[node name="Cards" type="Control" parent="." unique_id=2050339422]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 10.0
+offset_right = 20.0
+offset_bottom = 50.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("5_i44qb")
+datas = Dictionary[StringName, ExtResource("6_kybga")]({
+&"baz": SubResource("Resource_rvswv"),
+&"bomber": SubResource("Resource_e8heu"),
+&"suriken": SubResource("Resource_80cx4")
+})
+metadata/_custom_type_script = "uid://do1lmwf7ycacw"
+
+[node name="H" type="HBoxContainer" parent="Cards" unique_id=725067589]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -166.0
+offset_right = 166.0
+offset_bottom = 100.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="RollH" type="HBoxContainer" parent="Cards/H" unique_id=787467311]
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="RollTex" type="TextureRect" parent="Cards/H/RollH" unique_id=1564816248]
+custom_minimum_size = Vector2(0, 14)
+custom_maximum_size = Vector2(-1, 14)
+layout_mode = 2
+texture = SubResource("AtlasTexture_7sc4i")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="PriceLbl" type="Label" parent="Cards/H/RollH" unique_id=654046523]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "123"
+label_settings = SubResource("LabelSettings_80cx4")

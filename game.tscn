@@ -1,59 +1,18 @@
 [gd_scene format=3 uid="uid://bda06rj4lrypa"]
 
-[ext_resource type="Texture2D" uid="uid://c1hvvg3bnvpug" path="res://asset/logo_white.svg" id="1_feb5d"]
-[ext_resource type="FontFile" uid="uid://dvf2upidadgf3" path="res://asset/font/Montserrat-Black.ttf" id="1_j5wjh"]
 [ext_resource type="Script" uid="uid://bnjam0pie6gto" path="res://game/game.gd" id="1_lc2xo"]
 [ext_resource type="Script" uid="uid://cclk5dab20uvp" path="res://game/cam.gd" id="2_7jktm"]
 [ext_resource type="PackedScene" uid="uid://dk555eqiru141" path="res://object/ally/suriken/suriken.tscn" id="3_7jktm"]
-[ext_resource type="Script" path="res://game/hud.gd" id="3_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://cd6m7bplt88dt" path="res://game/hud/hud.tscn" id="4_lc2xo"]
 [ext_resource type="PackedScene" uid="uid://cmsiq3fyuerak" path="res://field/field.tscn" id="5_ryrav"]
-[ext_resource type="Texture2D" uid="uid://d04ji7dkodlfy" path="res://asset/icon.svg" id="7_215e1"]
 [ext_resource type="PackedScene" uid="uid://blrlss7qu4n07" path="res://object/topnii/topnii.tscn" id="7_eow3j"]
 [ext_resource type="Script" uid="uid://dc3d166qjbt62" path="res://game/object_spawner.gd" id="7_j5wjh"]
-[ext_resource type="Script" uid="uid://do1lmwf7ycacw" path="res://game/hud/cards.gd" id="8_80cx4"]
 [ext_resource type="PackedScene" uid="uid://dqlxplsy7jjn2" path="res://object/foe/alfa/foe_alfa.tscn" id="8_j5wjh"]
-[ext_resource type="Script" uid="uid://bno8gw88ods52" path="res://game/hud/card_data.gd" id="9_boyg6"]
 [ext_resource type="Script" uid="uid://jmy4858tjjyo" path="res://game/object_spawn_planner.gd" id="9_vef74"]
-[ext_resource type="Texture2D" uid="uid://bqqmerefuk87i" path="res://game/hud/card_texture/suriken.tres" id="10_e36ub"]
 [ext_resource type="Script" uid="uid://bisiyg204lpfw" path="res://object/foe/foe_list.gd" id="10_hve3p"]
-[ext_resource type="Texture2D" uid="uid://brg6iu20tgtvs" path="res://game/hud/card_texture/bomber.tres" id="11_hb5m1"]
 [ext_resource type="Script" uid="uid://xmy0csfkw0r5" path="res://object/ally/attack_planner.gd" id="12_iotsf"]
-[ext_resource type="Texture2D" uid="uid://br6iii38s23md" path="res://game/hud/card_texture/baz.tres" id="12_x5p1p"]
 [ext_resource type="PackedScene" uid="uid://pylq0rte1god" path="res://object/ally/bomber/bomber.tscn" id="17_hb5m1"]
 [ext_resource type="PackedScene" uid="uid://p6vko1lgr3vw" path="res://object/ally/baz/baz.tscn" id="18_x5p1p"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_n4st5"]
-font = ExtResource("1_j5wjh")
-font_size = 20
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
-atlas = ExtResource("7_215e1")
-region = Rect2(0, 0, 150, 150)
-
-[sub_resource type="Resource" id="Resource_80cx4"]
-script = ExtResource("9_boyg6")
-texture = ExtResource("10_e36ub")
-price = 5
-
-[sub_resource type="Resource" id="Resource_e8heu"]
-script = ExtResource("9_boyg6")
-texture = ExtResource("11_hb5m1")
-price = 7
-metadata/_custom_type_script = "uid://bno8gw88ods52"
-
-[sub_resource type="Resource" id="Resource_rvswv"]
-script = ExtResource("9_boyg6")
-texture = ExtResource("12_x5p1p")
-price = 8
-metadata/_custom_type_script = "uid://bno8gw88ods52"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7sc4i"]
-atlas = ExtResource("7_215e1")
-region = Rect2(150, 0, 150, 150)
-
-[sub_resource type="LabelSettings" id="LabelSettings_80cx4"]
-font = ExtResource("1_j5wjh")
-font_size = 10
 
 [node name="Game" type="Node2D" unique_id=1873350024]
 script = ExtResource("1_lc2xo")
@@ -67,106 +26,8 @@ metadata/_custom_type_script = "uid://cclk5dab20uvp"
 [node name="Field" parent="." unique_id=281622543 instance=ExtResource("5_ryrav")]
 unique_name_in_owner = true
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=325680456]
-script = ExtResource("3_mfdv2")
-metadata/_custom_type_script = "uid://du27y6secxqmc"
-
-[node name="WaveLbl" type="Label" parent="HUD" unique_id=801269599]
-offset_left = 10.0
-offset_top = 10.0
-offset_right = 69.0
-offset_bottom = 33.0
-text = "Wave 0"
-label_settings = SubResource("LabelSettings_n4st5")
-metadata/_edit_use_anchors_ = true
-
-[node name="Logo" type="TextureRect" parent="HUD" unique_id=2144605775]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 12.0
-offset_top = -87.0
-offset_right = 162.0
-offset_bottom = 63.0
-grow_vertical = 0
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_feb5d")
-
-[node name="H" type="HBoxContainer" parent="HUD" unique_id=1297416776]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -150.0
-offset_top = 10.0
-offset_right = -10.0
-offset_bottom = 50.0
-grow_horizontal = 0
-alignment = 2
-
-[node name="TextureRect" type="TextureRect" parent="HUD/H" unique_id=1598324190]
-custom_minimum_size = Vector2(20, 0)
-layout_mode = 2
-texture = SubResource("AtlasTexture_0ctre")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="CoinLbl" type="Label" parent="HUD/H" unique_id=714899545]
-layout_mode = 2
-size_flags_horizontal = 0
-text = "123"
-label_settings = SubResource("LabelSettings_n4st5")
-horizontal_alignment = 2
-
-[node name="Cards" type="Control" parent="HUD" unique_id=1049225992]
-layout_mode = 3
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_top = 10.0
-offset_right = 20.0
-offset_bottom = 50.0
-grow_horizontal = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-script = ExtResource("8_80cx4")
-datas = Dictionary[StringName, ExtResource("9_boyg6")]({
-&"baz": SubResource("Resource_rvswv"),
-&"bomber": SubResource("Resource_e8heu"),
-&"suriken": SubResource("Resource_80cx4")
-})
-metadata/_custom_type_script = "uid://do1lmwf7ycacw"
-
-[node name="H" type="HBoxContainer" parent="HUD/Cards" unique_id=1211759176]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -166.0
-offset_right = 166.0
-offset_bottom = 100.0
-grow_horizontal = 2
-alignment = 1
-
-[node name="RollH" type="HBoxContainer" parent="HUD/Cards/H" unique_id=2055811416]
-visible = false
-layout_mode = 2
-size_flags_vertical = 4
-alignment = 1
-
-[node name="RollTex" type="TextureRect" parent="HUD/Cards/H/RollH" unique_id=1193813459]
-custom_minimum_size = Vector2(0, 14)
-custom_maximum_size = Vector2(-1, 14)
-layout_mode = 2
-texture = SubResource("AtlasTexture_7sc4i")
-expand_mode = 2
-stretch_mode = 5
-
-[node name="PriceLbl" type="Label" parent="HUD/Cards/H/RollH" unique_id=1893592454]
-layout_mode = 2
-size_flags_horizontal = 0
-text = "123"
-label_settings = SubResource("LabelSettings_80cx4")
+[node name="HUD" parent="." unique_id=1446129431 instance=ExtResource("4_lc2xo")]
+unique_name_in_owner = true
 
 [node name="ObjectSpawner" type="Node" parent="." unique_id=1436536492 node_paths=PackedStringArray("target")]
 unique_name_in_owner = true

@@ -154,7 +154,8 @@ func auto_attack_execute():
 		var e := field.get_entry(auto_attack_o[i])
 		match e.occupy:
 			FieldEntry.Occupy.Ally, FieldEntry.Occupy.Topnii:
-				(e.node as FObj).damage(1)
+				if e.node:
+					(e.node as FObj).damage(1)
 		e.attack_hint = FieldEntry.AttackHint.Blank
 		field.update(auto_attack_o[i])
 
