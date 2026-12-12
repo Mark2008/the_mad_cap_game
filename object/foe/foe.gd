@@ -3,8 +3,32 @@ class_name Foe
 
 # @onready var planner
 
-# func _ready() -> void:
+func _ready() -> void:
+	## DO NOT OVERRIDE
+	hp.depleted.connect(
+		func():
+			_kill_data()
+			_die_fx()
+	)
+	_setup()
 
+func _setup():
+	## override
+	pass
+
+func _kill_data():
+	var e := field.get_entry(get_offset())
+	e.node = null
+	e.occupy = FieldEntry.Occupy.Blank
+	TurnSys.end_actor(self)
+	list.remove_foe(self)
+	queue_free()
+
+func _die_fx():
+	## override
+	pass
+
+@export var hp: Hp = Hp.new(5)
 
 func damage(d: int):
-	print(self, '대충 대미지 입음 ', d)
+	hp.damage(d)
