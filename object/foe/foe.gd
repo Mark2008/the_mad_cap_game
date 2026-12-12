@@ -11,6 +11,7 @@ func _ready() -> void:
 	## DO NOT OVERRIDE
 	hp.depleted.connect(
 		func():
+			print('뒤짐')
 			killed.emit()
 			_kill_data()
 			await _die_fx()
