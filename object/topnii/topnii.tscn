@@ -20,9 +20,6 @@ size = Vector2(2, 2)
 [sub_resource type="ViewportTexture" id="ViewportTexture_0ctre"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_0ctre"]
-radius = 48.83646
-
 [sub_resource type="Animation" id="Animation_ldewx"]
 length = 0.001
 tracks/0/type = "value"
@@ -345,9 +342,6 @@ texture = SubResource("ViewportTexture_0ctre")
 script = ExtResource("4_hwdh2")
 target_follow = NodePath("../TargetFollow")
 metadata/_custom_type_script = "uid://b6uisn434b825"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DragCmp" unique_id=1691056135]
-shape = SubResource("CircleShape2D_0ctre")
 
 [node name="TargetFollow" type="Marker2D" parent="." unique_id=526942036]
 position = Vector2(-101, 84)

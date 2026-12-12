@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://pylq0rte1god"]
+
+[ext_resource type="Script" uid="uid://d20cke7qmxenx" path="res://object/ally/ally.gd" id="1_a4kg6"]
+[ext_resource type="Texture2D" uid="uid://c0wm80cxb3eib" path="res://asset/characters.svg" id="2_a664e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
+atlas = ExtResource("2_a664e")
+region = Rect2(0, 150, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gilw0"]
+atlas = ExtResource("2_a664e")
+region = Rect2(150, 150, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrgwj"]
+atlas = ExtResource("2_a664e")
+region = Rect2(300, 150, 150, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0ctre"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gilw0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrgwj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Bomber" type="Node2D" unique_id=445652816]
+script = ExtResource("1_a4kg6")
+metadata/_custom_type_script = "uid://d20cke7qmxenx"
+
+[node name="N" type="Node2D" parent="." unique_id=53947132]
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="N" unique_id=1470647139]
+texture = SubResource("AtlasTexture_0ctre")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="N" unique_id=941155427]
+position = Vector2(26, 11)
+rotation = 0.20702991
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_0ctre")
