@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dk555eqiru141" path="res://object/ally/suriken/suriken.tscn" id="3_7jktm"]
 [ext_resource type="Script" uid="uid://du27y6secxqmc" path="res://game/hud.gd" id="3_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://cmsiq3fyuerak" path="res://field/field.tscn" id="5_ryrav"]
+[ext_resource type="Texture2D" uid="uid://d04ji7dkodlfy" path="res://asset/icon.svg" id="7_215e1"]
 [ext_resource type="PackedScene" uid="uid://blrlss7qu4n07" path="res://object/topnii/topnii.tscn" id="7_eow3j"]
 [ext_resource type="Script" uid="uid://dc3d166qjbt62" path="res://game/object_spawner.gd" id="7_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://dqlxplsy7jjn2" path="res://object/foe/alfa/foe_alfa.tscn" id="8_j5wjh"]
@@ -17,6 +18,10 @@
 [sub_resource type="LabelSettings" id="LabelSettings_n4st5"]
 font = ExtResource("1_j5wjh")
 font_size = 20
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
+atlas = ExtResource("7_215e1")
+region = Rect2(0, 0, 150, 150)
 
 [node name="Game" type="Node2D" unique_id=1873350024]
 script = ExtResource("1_lc2xo")
@@ -55,17 +60,28 @@ grow_vertical = 0
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_feb5d")
 
-[node name="CoinLbl" type="Label" parent="HUD" unique_id=714899545]
-visible = false
+[node name="H" type="HBoxContainer" parent="HUD" unique_id=1297416776]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -132.0
+offset_left = -150.0
 offset_top = 10.0
 offset_right = -10.0
-offset_bottom = 52.0
+offset_bottom = 50.0
 grow_horizontal = 0
-text = "coin: idkasdf"
+alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="HUD/H" unique_id=1598324190]
+custom_minimum_size = Vector2(30, 20)
+layout_mode = 2
+texture = SubResource("AtlasTexture_0ctre")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CoinLbl" type="Label" parent="HUD/H" unique_id=714899545]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "123"
 label_settings = SubResource("LabelSettings_n4st5")
 horizontal_alignment = 2
 
