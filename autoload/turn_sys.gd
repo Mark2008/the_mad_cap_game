@@ -24,7 +24,6 @@ signal foe_plan
 signal foe_spawn
 signal ally_plan
 
-signal pre_turn		# ie. spawn enemies
 signal assign
 signal start_turn	# cnt up, acturally conduct the turn
 signal _end_turn_internal
@@ -32,6 +31,8 @@ signal end_turn
 
 signal topnii_start
 signal topnii_end
+
+signal foe_spawn_forreal
 
 signal hud_update_wave
 
@@ -53,22 +54,21 @@ func game_loop():
 		ally_plan.emit()
 		topnii_start.emit()
 
-		_put('waiting topnii_end')
 		await topnii_end
 
 		wave += 1
 		hud_update_wave.emit()
-		pre_turn.emit()
 
 		assign.emit()
 		running = true
 		start_turn.emit()
 
-		_put('waiting _end_turn_internal')
 		if not actors.is_empty(): # dont need condition future
 			await _end_turn_internal
 		running = false
 		end_turn.emit()
+
+		foe_spawn_forreal.emit()
 
 
 func add_actor(n: Node):
@@ -78,9 +78,9 @@ func add_actor(n: Node):
 func end_actor(n: Node):
 	if actors.has(n):
 		actors.erase(n)
-	_put('end actor ' + str(n) + ", actors left: " + str(len(actors)))
-	if actors.is_empty():
-		_end_turn_internal.emit()
+		_put('end actor ' + str(n) + ", actors left: " + str(len(actors)))
+		if actors.is_empty():
+			_end_turn_internal.emit()
 
 func is_running():
 	return running

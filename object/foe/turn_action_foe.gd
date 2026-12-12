@@ -42,6 +42,8 @@ func _on_turn_started():
 
 func _on_killed():
 	remove_occupy()
+	auto_attack_clear()
+	queue_free()
 
 
 # helpers
@@ -152,6 +154,11 @@ func auto_attack_execute():
 		e.attack_hint = FieldEntry.AttackHint.Blank
 		field.update(auto_attack_o[i])
 
+func auto_attack_clear():
+	for o in auto_attack_o:
+		var e := field.get_entry(o)
+		e.attack_hint = FieldEntry.AttackHint.Blank
+		field.update(o)
 
 #endregion
 

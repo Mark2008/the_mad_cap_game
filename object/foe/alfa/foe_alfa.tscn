@@ -3,9 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://dbbhfsnv5xyet" path="res://asset/foes.svg" id="1_7f7te"]
 [ext_resource type="Script" uid="uid://bni3lanlvccrr" path="res://object/foe/alfa/foe_alfa.gd" id="1_k7gme"]
 [ext_resource type="Shader" uid="uid://xwsxsna4o66" path="res://misc/gethit.gdshader" id="2_71q8b"]
+[ext_resource type="Script" uid="uid://dchimdx2dds0s" path="res://object/hp.gd" id="2_hymqa"]
 [ext_resource type="Script" uid="uid://rosgp2ot7s34" path="res://object/foe/alfa/turn_action_foe.gd" id="3_mxs4x"]
 
+[sub_resource type="Resource" id="Resource_nmhfp"]
+resource_local_to_scene = true
+script = ExtResource("2_hymqa")
+m = 1
+v = 1
+metadata/_custom_type_script = "uid://dchimdx2dds0s"
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6h8gq"]
+resource_local_to_scene = true
 shader = ExtResource("2_71q8b")
 shader_parameter/a = 0.0
 
@@ -63,6 +72,18 @@ tracks/3/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_hymqa"]
 resource_name = "attack"
@@ -113,6 +134,69 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_r52jy"]
+resource_name = "die"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.094732344, 1),
+"update": 0,
+"values": [Vector2(1, -14), Vector2(5.9604645e-08, -5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.094732344, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.094732344, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.51642007, 0.221633)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:skew")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.094732344, 1),
+"update": 0,
+"values": [0.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.094732344, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_71q8b"]
@@ -171,11 +255,15 @@ tracks/3/keys = {
 _data = {
 &"RESET": SubResource("Animation_mxs4x"),
 &"attack": SubResource("Animation_hymqa"),
+&"die": SubResource("Animation_r52jy"),
 &"idle": SubResource("Animation_71q8b")
 }
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nmhfp"]
 animation = &"attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_71q8b"]
+animation = &"die"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r52jy"]
 animation = &"idle"
@@ -195,8 +283,13 @@ input_1/name = "attack"
 input_1/auto_advance = false
 input_1/break_loop_at_end = false
 input_1/reset = true
+input_2/name = "die"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0ctre"]
+graph_offset = Vector2(-318.28406, 45.59395)
 nodes/output/position = Vector2(800, 240)
 nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_nmhfp")
 nodes/TimeScale/position = Vector2(114.87606, 177.686)
@@ -209,11 +302,14 @@ nodes/Transition/position = Vector2(540, 180)
 nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_c4ou1")
 nodes/TimeSeek/position = Vector2(100, 560)
 "nodes/TimeScale 2/node" = SubResource("AnimationNodeTimeScale_mxs4x")
-"nodes/TimeScale 2/position" = Vector2(320, 560)
-node_connections = [&"output", 0, &"Transition", &"TimeScale", 0, &"Animation", &"Transition", 0, &"TimeScale", &"Transition", 1, &"TimeScale 2", &"TimeSeek", 0, &"Animation 2", &"TimeScale 2", 0, &"TimeSeek"]
+"nodes/TimeScale 2/position" = Vector2(240, 440)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_71q8b")
+"nodes/Animation 3/position" = Vector2(196.04913, 806.2459)
+node_connections = [&"output", 0, &"Transition", &"TimeScale", 0, &"Animation", &"Transition", 0, &"TimeScale", &"Transition", 1, &"TimeScale 2", &"Transition", 2, &"Animation 3", &"TimeSeek", 0, &"Animation 2", &"TimeScale 2", 0, &"TimeSeek"]
 
 [node name="FoeAlfa" type="Node2D" unique_id=2061510288]
 script = ExtResource("1_k7gme")
+hp = SubResource("Resource_nmhfp")
 metadata/_custom_type_script = "uid://c7m245ljhxxun"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=4336678]

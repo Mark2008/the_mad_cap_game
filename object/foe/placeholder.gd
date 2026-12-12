@@ -14,7 +14,7 @@ func _ready() -> void:
 	assert(spawner)
 	assert(field)
 
-	TurnSys.pre_turn.connect(
+	TurnSys.foe_spawn_forreal.connect(
 		func():
 			var e := field.get_entry(off)
 			e.attack_hint = FieldEntry.AttackHint.Blank

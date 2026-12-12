@@ -3,12 +3,8 @@ class_name Hp
 
 signal depleted
 
-var m: int
-var v: int
-
-func _init(_v: int) -> void:
-	m = _v
-	v = _v
+@export var m: int = 5
+@export var v: int = 5
 
 # 아니 set이 왜 안되
 func fix(a: int):

@@ -17,7 +17,10 @@ func _ready() -> void:
 	drag_cmp.drag_end.connect(dotted_circle.fade)
 
 func _die_fx():
-	pass
+	animation_tree['parameters/transition/transition_request'] = "die"
+	animation_tree['parameters/TimeSeek 2/seek_request'] = 0.0
+
+	await get_tree().create_timer(0.25).timeout
 
 func throw_suriken():
 	var n: Projectile = PROJ.instantiate()

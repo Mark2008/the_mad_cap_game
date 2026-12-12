@@ -4,15 +4,17 @@ class_name Foe
 
 signal killed
 
-@export var hp: Hp = Hp.new(5)
+@export var hp: Hp
 
 func _ready() -> void:
+	print('적은 생성되다!!')
 	## DO NOT OVERRIDE
 	hp.depleted.connect(
 		func():
 			killed.emit()
 			_kill_data()
-			_die_fx()
+			await _die_fx()
+			queue_free()
 	)
 	_setup()
 
@@ -26,7 +28,6 @@ func _kill_data():
 	e.occupy = FieldEntry.Occupy.Blank
 	TurnSys.end_actor(self)
 	list.remove_foe(self)
-	queue_free()
 
 func _die_fx():
 	## override

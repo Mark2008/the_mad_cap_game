@@ -11,6 +11,7 @@ func _ready() -> void:
 
 func plan():
 	atks.clear()
+	print('나는 계획하다!!')
 
 	for ally in list.get_allies():
 		plan_each(ally)
