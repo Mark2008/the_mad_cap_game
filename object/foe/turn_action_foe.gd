@@ -14,6 +14,7 @@ func subscribe():
 			await _on_turn_started()
 			TurnSys.end_actor(get_parent())
 	)
+	parent.killed.connect(_on_killed)
 
 func add_actor():
 	# should not be lambda
@@ -38,6 +39,9 @@ func _on_turn_started():
 	## abstract
 	## implement thsi
 	pass
+
+func _on_killed():
+	remove_occupy()
 
 
 # helpers

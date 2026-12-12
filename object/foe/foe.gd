@@ -1,12 +1,14 @@
 extends FObj
 class_name Foe
 
-# @onready var planner
+
+signal killed
 
 func _ready() -> void:
 	## DO NOT OVERRIDE
 	hp.depleted.connect(
 		func():
+			killed.emit()
 			_kill_data()
 			_die_fx()
 	)
