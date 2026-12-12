@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c1hvvg3bnvpug" path="res://asset/logo_white.svg" id="1_feb5d"]
 [ext_resource type="FontFile" uid="uid://dvf2upidadgf3" path="res://asset/font/Montserrat-Black.ttf" id="1_j5wjh"]
+[ext_resource type="Script" uid="uid://bnjam0pie6gto" path="res://game/game.gd" id="1_lc2xo"]
 [ext_resource type="Script" uid="uid://cclk5dab20uvp" path="res://game/cam.gd" id="2_7jktm"]
 [ext_resource type="PackedScene" uid="uid://dk555eqiru141" path="res://object/ally/suriken/suriken.tscn" id="3_7jktm"]
 [ext_resource type="Script" uid="uid://du27y6secxqmc" path="res://game/hud.gd" id="3_mfdv2"]
@@ -17,7 +18,9 @@
 font = ExtResource("1_j5wjh")
 font_size = 20
 
-[node name="Game" type="Node2D" unique_id=621575314]
+[node name="Game" type="Node2D" unique_id=1873350024]
+script = ExtResource("1_lc2xo")
+metadata/_custom_type_script = "uid://bnjam0pie6gto"
 
 [node name="Cam" type="Camera2D" parent="." unique_id=656759514]
 unique_name_in_owner = true

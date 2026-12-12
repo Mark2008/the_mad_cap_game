@@ -1,7 +1,7 @@
 extends FObj
 class_name Topnii
 
-const ROT := 3.0
+const ROT := 1.0
 
 signal _countdown_end_internal
 
