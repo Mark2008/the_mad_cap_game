@@ -56,6 +56,7 @@ func game_loop():
 		_put('waiting topnii_end')
 		await topnii_end
 
+		wave += 1
 		hud_update_wave.emit()
 		pre_turn.emit()
 
