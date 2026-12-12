@@ -324,13 +324,66 @@ tracks/3/keys = {
 "values": [-0.27227136, 0.27401668]
 }
 
+[sub_resource type="Animation" id="Animation_j4wcx"]
+resource_name = "idle"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, -19), Vector2(-4.7683716e-07, -19.000002)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -0.10465942]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.54551834, 0.47950837)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:skew")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.050614547]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_84nil"]
 _data = {
 &"RESET": SubResource("Animation_pw1wq"),
 &"attack": SubResource("Animation_uhalg"),
 &"default": SubResource("Animation_ejygj"),
 &"die": SubResource("Animation_6h8gq"),
-&"holdup": SubResource("Animation_p0fs8")
+&"holdup": SubResource("Animation_p0fs8"),
+&"idle": SubResource("Animation_j4wcx")
 }
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_frdsw"]
@@ -339,14 +392,21 @@ animation = &"holdup"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6h8gq"]
 animation = &"attack"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uhalg"]
+animation = &"die"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o6p64"]
-animation = &"default"
+animation = &"idle"
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_2wssf"]
 
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_6h8gq"]
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_j4wcx"]
+
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_gkn4t"]
+
+[sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_ey0q8"]
 
 [sub_resource type="AnimationNodeTimeSeek" id="AnimationNodeTimeSeek_uhalg"]
 
@@ -359,8 +419,13 @@ input_1/name = "attack"
 input_1/auto_advance = false
 input_1/break_loop_at_end = false
 input_1/reset = true
+input_2/name = "die"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0ctre"]
+graph_offset = Vector2(-581.54846, 17.40799)
 nodes/output/position = Vector2(760, 200)
 nodes/Blend2/node = SubResource("AnimationNodeBlend2_2wssf")
 nodes/Blend2/position = Vector2(121.46517, 177.04572)
@@ -378,7 +443,13 @@ nodes/TimeSeek/node = SubResource("AnimationNodeTimeSeek_uhalg")
 nodes/TimeSeek/position = Vector2(120, 540)
 "nodes/TimeScale 2/node" = SubResource("AnimationNodeTimeScale_6h8gq")
 "nodes/TimeScale 2/position" = Vector2(280, 520)
-node_connections = [&"output", 0, &"transition", &"Blend2", 0, &"Animation", &"Blend2", 1, &"Animation 2", &"TimeScale", 0, &"Blend2", &"transition", 0, &"TimeScale", &"transition", 1, &"TimeScale 2", &"TimeSeek", 0, &"Animation 3", &"TimeScale 2", 0, &"TimeSeek"]
+"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_uhalg")
+"nodes/Animation 4/position" = Vector2(-160, 760)
+"nodes/TimeSeek 2/node" = SubResource("AnimationNodeTimeSeek_ey0q8")
+"nodes/TimeSeek 2/position" = Vector2(60, 740)
+"nodes/TimeScale 3/node" = SubResource("AnimationNodeTimeScale_j4wcx")
+"nodes/TimeScale 3/position" = Vector2(280, 740)
+node_connections = [&"output", 0, &"transition", &"Blend2", 0, &"Animation", &"Blend2", 1, &"Animation 2", &"TimeScale", 0, &"Blend2", &"transition", 0, &"TimeScale", &"transition", 1, &"TimeScale 2", &"transition", 2, &"TimeScale 3", &"TimeSeek", 0, &"Animation 3", &"TimeScale 2", 0, &"TimeSeek", &"TimeSeek 2", 0, &"Animation 4", &"TimeScale 3", 0, &"TimeSeek 2"]
 
 [node name="SurikenAlly" type="Node2D" unique_id=1233459332]
 script = ExtResource("1_6fc6o")
@@ -407,6 +478,8 @@ parameters/transition/transition_request = ""
 parameters/transition/current_index = 0
 parameters/TimeSeek/seek_request = -1.0
 "parameters/TimeScale 2/scale" = 3.0
+"parameters/TimeSeek 2/seek_request" = -1.0
+"parameters/TimeScale 3/scale" = 4.0
 script = ExtResource("6_gkn4t")
 
 [node name="Target" type="Marker2D" parent="." unique_id=1610671107]

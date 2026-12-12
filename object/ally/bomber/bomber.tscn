@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://d20cke7qmxenx" path="res://object/ally/ally.gd" id="1_a4kg6"]
 [ext_resource type="Texture2D" uid="uid://c0wm80cxb3eib" path="res://asset/characters.svg" id="2_a664e"]
+[ext_resource type="PackedScene" uid="uid://rt78ql41q4ms" path="res://misc/dotted_circle.tscn" id="3_a664e"]
+[ext_resource type="Script" uid="uid://blcxnk1vucsea" path="res://misc/target_follow.gd" id="4_wp512"]
+[ext_resource type="Script" uid="uid://bgs38ms1xfp2i" path="res://object/ally/suriken/turn_action.gd" id="5_n0eik"]
+[ext_resource type="Script" uid="uid://b6uisn434b825" path="res://object/ally/drag_cmp.gd" id="6_namuf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
 atlas = ExtResource("2_a664e")
@@ -34,6 +38,7 @@ script = ExtResource("1_a4kg6")
 metadata/_custom_type_script = "uid://d20cke7qmxenx"
 
 [node name="N" type="Node2D" parent="." unique_id=53947132]
+position = Vector2(-2, -21)
 scale = Vector2(0.5, 0.5)
 
 [node name="Sprite2D" type="Sprite2D" parent="N" unique_id=1470647139]
@@ -44,3 +49,23 @@ position = Vector2(26, 11)
 rotation = 0.20702991
 scale = Vector2(0.99999994, 0.99999994)
 sprite_frames = SubResource("SpriteFrames_0ctre")
+
+[node name="DottedCircle2" parent="." unique_id=1701192853 instance=ExtResource("3_a664e")]
+z_index = -1
+scale = Vector2(0.32563612, 0.3277523)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=69799451]
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=49619193]
+
+[node name="Target" type="Marker2D" parent="." unique_id=531668205]
+script = ExtResource("4_wp512")
+metadata/_custom_type_script = "uid://blcxnk1vucsea"
+
+[node name="TurnAction" type="Node2D" parent="." unique_id=106641761]
+script = ExtResource("5_n0eik")
+
+[node name="DragCmp" type="Area2D" parent="." unique_id=1062675475 node_paths=PackedStringArray("target_follow")]
+script = ExtResource("6_namuf")
+target_follow = NodePath("")
+metadata/_custom_type_script = "uid://b6uisn434b825"
