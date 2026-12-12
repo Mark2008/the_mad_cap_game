@@ -4,6 +4,9 @@ var dir := Vector2i.ZERO
 
 @onready var tree: AnimationTree = get_node("../AnimationTree")
 
+func _setup():
+	make_occupy()
+
 func _on_plan():
 	var a := get_axi()
 	dir = random_pursue_dir_ally_or_topnii()
@@ -16,6 +19,7 @@ func _on_plan():
 	)
 
 func _on_turn_started():
+	remove_occupy()
 	auto_attack_execute()
 
 	var tween := create_tween()
@@ -31,4 +35,5 @@ func _on_turn_started():
 
 
 	await tween.finished
+	make_occupy()
 	tree['parameters/Transition/transition_request'] = "idle"

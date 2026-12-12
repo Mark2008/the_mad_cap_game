@@ -55,6 +55,9 @@ const dd := [
 func get_axi() -> Vector2i:
 	return parent.get_axial()
 
+func get_off() -> Vector2i:
+	return parent.get_offset()
+
 func is_attack_blank(a: Vector2i) -> bool:
 	var e := field.get_entry(Field.axial_to_offset(a))
 	return e.attack_hint == FieldEntry.AttackHint.Blank
@@ -145,4 +148,19 @@ func auto_attack_execute():
 		e.attack_hint = FieldEntry.AttackHint.Blank
 		field.update(auto_attack_o[i])
 
+
 #endregion
+
+func make_occupy():
+	var o := get_off()
+	var e := field.get_entry(o)
+	e.occupy = FieldEntry.Occupy.Foe
+	e.node = get_parent()
+	field.update(o)
+
+func remove_occupy():
+	var o := get_off()
+	var e := field.get_entry(o)
+	e.occupy = FieldEntry.Occupy.Blank
+	e.node = null
+	field.update(o)
