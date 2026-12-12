@@ -4,6 +4,8 @@ class_name Foe
 
 signal killed
 
+@export var hp: Hp = Hp.new(5)
+
 func _ready() -> void:
 	## DO NOT OVERRIDE
 	hp.depleted.connect(
@@ -30,7 +32,10 @@ func _die_fx():
 	## override
 	pass
 
-@export var hp: Hp = Hp.new(5)
+func _damage_fx():
+	pass
+
 
 func damage(d: int):
 	hp.damage(d)
+	_damage_fx()

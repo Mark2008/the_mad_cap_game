@@ -2,7 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dbbhfsnv5xyet" path="res://asset/foes.svg" id="1_7f7te"]
 [ext_resource type="Script" uid="uid://bni3lanlvccrr" path="res://object/foe/alfa/foe_alfa.gd" id="1_k7gme"]
+[ext_resource type="Shader" uid="uid://xwsxsna4o66" path="res://misc/gethit.gdshader" id="2_71q8b"]
 [ext_resource type="Script" uid="uid://rosgp2ot7s34" path="res://object/foe/alfa/turn_action_foe.gd" id="3_mxs4x"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6h8gq"]
+shader = ExtResource("2_71q8b")
+shader_parameter/a = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
 atlas = ExtResource("1_7f7te")
@@ -159,7 +164,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.18151424220741014, -0.16231562043547285]
+"values": [0.18151424220741016, -0.16231562043547285]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hymqa"]
@@ -192,7 +197,6 @@ input_1/break_loop_at_end = false
 input_1/reset = true
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_0ctre"]
-graph_offset = Vector2(-129.34583, 330.27933)
 nodes/output/position = Vector2(800, 240)
 nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_nmhfp")
 nodes/TimeScale/position = Vector2(114.87606, 177.686)
@@ -213,6 +217,7 @@ script = ExtResource("1_k7gme")
 metadata/_custom_type_script = "uid://c7m245ljhxxun"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=4336678]
+material = SubResource("ShaderMaterial_6h8gq")
 position = Vector2(1, -14)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_0ctre")

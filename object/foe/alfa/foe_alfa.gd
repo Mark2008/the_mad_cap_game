@@ -1,1 +1,15 @@
 extends Foe
+
+@onready var sprite: Sprite2D = $Sprite2D
+
+func _damage_fx():
+	# sprite.material.set('shader_parameter/a', 1.0)
+	sprite.material['shader_parameter/a'] = 1.0
+
+	var tween := create_tween()
+	tween.tween_property(
+		sprite.material,
+		"shader_parameter/a",
+		0.0,
+		0.2,
+	)
