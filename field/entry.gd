@@ -12,8 +12,9 @@ enum AttackHint {
 	Body,
 	Projectile,
 	Spawn,
+	Explosive,
 }
 
 var occupy: Occupy = Occupy.Blank
 var attack_hint: AttackHint = AttackHint.Blank
-var node: Node2D
+var node: FObj

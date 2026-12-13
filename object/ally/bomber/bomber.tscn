@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c0wm80cxb3eib" path="res://asset/characters.svg" id="2_a664e"]
 [ext_resource type="PackedScene" uid="uid://rt78ql41q4ms" path="res://misc/dotted_circle.tscn" id="3_a664e"]
 [ext_resource type="Script" uid="uid://blcxnk1vucsea" path="res://misc/target_follow.gd" id="4_wp512"]
-[ext_resource type="Script" uid="uid://bgs38ms1xfp2i" path="res://object/ally/suriken/turn_action.gd" id="5_n0eik"]
+[ext_resource type="Script" uid="uid://kx3bcv4tbahe" path="res://object/ally/bomber/turn_action.gd" id="5_wp512"]
 [ext_resource type="Script" uid="uid://b6uisn434b825" path="res://object/ally/drag_cmp.gd" id="6_namuf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
@@ -595,7 +595,6 @@ input_2/break_loop_at_end = false
 input_2/reset = true
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_wp512"]
-graph_offset = Vector2(-870.2981, -10.497345)
 nodes/Transition/node = SubResource("AnimationNodeTransition_2lvas")
 nodes/Transition/position = Vector2(20, 120)
 nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_6yrge")
@@ -651,8 +650,9 @@ parameters/Blend2/blend_amount = 1.0
 script = ExtResource("4_wp512")
 metadata/_custom_type_script = "uid://blcxnk1vucsea"
 
-[node name="TurnAction" type="Node2D" parent="." unique_id=106641761]
-script = ExtResource("5_n0eik")
+[node name="TurnAction" type="Node2D" parent="." unique_id=2117894643]
+script = ExtResource("5_wp512")
+metadata/_custom_type_script = "uid://bxxln7mrkk2la"
 
 [node name="DragCmp" type="Area2D" parent="." unique_id=1062675475 node_paths=PackedStringArray("target_follow")]
 script = ExtResource("6_namuf")

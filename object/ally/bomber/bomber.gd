@@ -2,7 +2,7 @@ extends Ally
 class_name Bomber
 
 @onready var drop = preload('uid://dlh1sdd3is02w')
-@onready var spawner: ObjectSpawner = get_node("root/Game/%ObjectSpawner")
+@onready var spawner: ObjectSpawner = get_node("/root/Game/%ObjectSpawner")
 
 @onready var drag_cmp: DragCmp = $DragCmp
 @onready var tree: AnimationTree = $AnimationTree
@@ -26,4 +26,5 @@ func _die_fx():
 	await get_tree().create_timer(0.5).timeout
 
 func install_bomb():
-	spawner.spawn(get_offset(), "bomber_drop")
+	var n := spawner.spawn(get_offset(), "bomber_drop") as BomberDrop
+	n.setup(get_offset())

@@ -34,3 +34,18 @@ func remove_foe(f: Foe):
 
 func get_foes() -> Array[Foe]:
 	return foes
+
+# shagal! nanzzzot
+# O(1)을 O(n)으로
+
+func get_fobj_shagal(o: Vector2i) -> Array[FObj]:
+	var res: Array[FObj] = []
+	for f in foes:
+		if f.get_offset() == o:
+			res.append(f)
+	for al in allies:
+		if al.get_offset() == o:
+			res.append(al)
+	if topnii.get_offset() == o:
+		res.append(topnii)
+	return res

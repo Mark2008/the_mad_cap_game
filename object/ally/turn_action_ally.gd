@@ -33,3 +33,9 @@ func _on_turn_started():
 # helper
 func get_target() -> Foe:
 	return planner.query(get_parent())
+
+func tree_wait(tree: AnimationTree, anim_key: StringName):
+	while true:
+		var finished = await tree.animation_finished
+		if finished == anim_key:
+			return

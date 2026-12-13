@@ -7,6 +7,25 @@ class_name Field
 @onready var attack_hint_lyr: TileMapLayer = $AttackHintLyr
 
 
+const dd := [
+	Vector2i(0, -1),
+	Vector2i(1, -1),
+	Vector2i(-1, 0),
+	Vector2i(1, 0),
+	Vector2i(-1, 1),
+	Vector2i(0, 1),
+]
+
+const dd_ex := [
+	Vector2i(0, -1),
+	Vector2i(1, -1),
+	Vector2i(-1, 0),
+	Vector2i.ZERO,
+	Vector2i(1, 0),
+	Vector2i(-1, 1),
+	Vector2i(0, 1),
+]
+
 var data: Dictionary[Vector2i, FieldEntry] = {}
 
 
@@ -75,6 +94,8 @@ func update(c: Vector2i):
 			attack_hint_lyr.set_cell(c, 1, Vector2i(3, 0))
 		FieldEntry.AttackHint.Spawn:
 			attack_hint_lyr.set_cell(c, 1, Vector2i(4, 0))
+		FieldEntry.AttackHint.Explosive:
+			attack_hint_lyr.set_cell(c, 1, Vector2i(5, 0))
 
 
 # tile coord operation
