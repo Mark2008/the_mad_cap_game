@@ -44,6 +44,7 @@ func _ready() -> void:
 # 	game_loop()
 
 func game_loop():
+	actors.clear()
 	phase = Phase.Other
 	startup_main_scene.emit()
 	initial_setting.emit()

@@ -14,7 +14,8 @@ const CARD_DRAW_CNT := 3
 
 
 func _ready() -> void:
-	var keys := datas.keys()
+	# var keys := datas.keys()
+	var keys := ["suriken", "bomber"] # 그 죄송한데 공사중
 	keys.sort()
 	for key in keys:
 		var n := card.instantiate() as Card
