@@ -3,7 +3,7 @@ class_name Game
 
 
 
-var coin := 5
+var coin := 10
 
 
 func _process(delta: float) -> void:
@@ -18,3 +18,6 @@ func spend_coin(a: int) -> bool:
 		coin -= a
 		return true
 	return false
+
+func earn_coin(a: int):
+	coin += a

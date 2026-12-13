@@ -5,6 +5,9 @@ class_name Foe
 signal killed
 
 @export var hp: Hp
+@export var coin_drop: int = 2
+
+@onready var game: Game = get_node("/root/Game")
 
 func _ready() -> void:
 	## DO NOT OVERRIDE
@@ -12,6 +15,7 @@ func _ready() -> void:
 		func():
 			killed.emit()
 			_kill_data()
+			game.earn_coin(coin_drop)
 			await _die_fx()
 			queue_free()
 	)
