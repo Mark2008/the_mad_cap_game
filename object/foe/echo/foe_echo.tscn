@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bv04s6mastmhs"]
+
+[ext_resource type="Script" uid="uid://c7m245ljhxxun" path="res://object/foe/foe.gd" id="1_jvfal"]
+[ext_resource type="Script" uid="uid://dchimdx2dds0s" path="res://object/hp.gd" id="2_rklwy"]
+[ext_resource type="Texture2D" uid="uid://dbbhfsnv5xyet" path="res://asset/foes.svg" id="3_8diej"]
+[ext_resource type="PackedScene" uid="uid://lh50xn5ax0r3" path="res://object/hp_bar.tscn" id="4_4hwxf"]
+
+[sub_resource type="Resource" id="Resource_jvfal"]
+resource_local_to_scene = true
+script = ExtResource("2_rklwy")
+m = 10
+v = 10
+metadata/_custom_type_script = "uid://dchimdx2dds0s"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
+atlas = ExtResource("3_8diej")
+region = Rect2(0, 600, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8diej"]
+atlas = ExtResource("3_8diej")
+region = Rect2(150, 600, 150, 150)
+
+[node name="FoeEcho" type="Node2D" unique_id=1786002734]
+script = ExtResource("1_jvfal")
+hp = SubResource("Resource_jvfal")
+metadata/_custom_type_script = "uid://c7m245ljhxxun"
+
+[node name="N" type="Node2D" parent="." unique_id=1130836038]
+
+[node name="Main" type="Sprite2D" parent="N" unique_id=1831711862]
+position = Vector2(-1, -13)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_0ctre")
+
+[node name="Main2" type="Sprite2D" parent="N" unique_id=1856922123]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-2, -16)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_8diej")
+
+[node name="HpBar" parent="." unique_id=948819670 instance=ExtResource("4_4hwxf")]
