@@ -44,7 +44,7 @@ func plan_spawn():
 
 	## TODO: time complexity
 	for a in range(len(domain)):
-		var i = randi_range(0, len(domain))
+		var i = randi_range(0, len(domain) - 1)
 
 		if available_spawn(domain[i]):
 			var key := to_spawn.back() as StringName
