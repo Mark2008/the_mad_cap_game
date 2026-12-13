@@ -26,6 +26,7 @@ signal topnii_end
 signal foe_spawn_forreal
 
 signal hud_update_wave
+signal range_update
 
 var actors: Dictionary[Node, bool] = {}
 
@@ -41,6 +42,7 @@ func game_loop():
 
 	while true:
 		phase = Phase.Other
+		range_update.emit()
 		foe_plan.emit()
 		foe_spawn.emit()
 		ally_plan.emit()

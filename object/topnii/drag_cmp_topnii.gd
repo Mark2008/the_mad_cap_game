@@ -31,7 +31,8 @@ func ready_field():
 	)
 
 func check_occupied(off) -> bool:
-	## override
+	if Field.axial_dist(Field.offset_to_axial(off) - Field.offset_to_axial(Setting.topnii_base_off)) >= Setting.TOPNII_MOVE_RANGE - 1:
+		return true
 
 	var aaa := Field.offset_to_axial(off)
 	for d in dd:

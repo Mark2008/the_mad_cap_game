@@ -1,4 +1,5 @@
 extends Line2D
+class_name RangeLine
 
 @onready var field: Field = get_node("/root/Game/%Field")
 
@@ -30,9 +31,8 @@ const dd := [
 	Vector2i(-1, 0),
 ]
 
-func _process(delta: float) -> void:
-	var rrr := make_range(Vector2.ZERO, 5)
-	points = rrr
+func apply_range(off: Vector2i, r: int):
+	points = make_range(off, r)
 
 func make_range(off: Vector2i, r: int) -> Array[Vector2]:
 	var a := Field.offset_to_axial(off)
