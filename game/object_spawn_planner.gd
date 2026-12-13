@@ -1,8 +1,6 @@
 extends Node
 class_name ObjectSpawnPlanner
 
-const FOE_SPAWN_RANGE_MIN := 7
-const FOE_SPAWN_RANGE_MAX := 10
 
 @export var spawner: ObjectSpawner
 @onready var field: Field = %Field
@@ -38,8 +36,8 @@ func plan_spawn():
 
 	var topnii_off := spawner.list.get_topnii().get_offset()
 	var topnii_axi := Field.offset_to_axial(topnii_off)
-	var domain = Field.range_array(topnii_off, FOE_SPAWN_RANGE_MAX).filter(
-		func(x): return Field.axial_dist(topnii_axi - Field.offset_to_axial(x)) >= FOE_SPAWN_RANGE_MIN
+	var domain = Field.range_array(topnii_off, Setting.FOE_SPAWN_RANGE_MAX).filter(
+		func(x): return Field.axial_dist(topnii_axi - Field.offset_to_axial(x)) >= Setting.FOE_SPAWN_RANGE_MIN
 	)
 
 	## TODO: time complexity
