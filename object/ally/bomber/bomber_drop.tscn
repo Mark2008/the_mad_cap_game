@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://dlh1sdd3is02w"]
 
+[ext_resource type="Script" uid="uid://mbcuac3iltp" path="res://object/ally/bomber/bomber_drop.gd" id="1_jerux"]
 [ext_resource type="Texture2D" uid="uid://c0wm80cxb3eib" path="res://asset/characters.svg" id="1_mih36"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ctre"]
 atlas = ExtResource("1_mih36")
 region = Rect2(300, 150, 150, 150)
 
-[node name="BomberDrop" type="Node2D" unique_id=651576223]
+[node name="BomberDrop" type="Node2D" unique_id=442112249]
+script = ExtResource("1_jerux")
+metadata/_custom_type_script = "uid://mbcuac3iltp"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=646285651]
 texture = SubResource("AtlasTexture_0ctre")

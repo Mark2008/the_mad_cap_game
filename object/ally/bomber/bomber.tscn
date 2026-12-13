@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://pylq0rte1god"]
 
-[ext_resource type="Script" uid="uid://d20cke7qmxenx" path="res://object/ally/ally.gd" id="1_a4kg6"]
+[ext_resource type="Script" uid="uid://b8ssb5mxdwjnd" path="res://object/ally/bomber/bomber.gd" id="1_wp512"]
 [ext_resource type="Texture2D" uid="uid://c0wm80cxb3eib" path="res://asset/characters.svg" id="2_a664e"]
 [ext_resource type="PackedScene" uid="uid://rt78ql41q4ms" path="res://misc/dotted_circle.tscn" id="3_a664e"]
 [ext_resource type="Script" uid="uid://blcxnk1vucsea" path="res://misc/target_follow.gd" id="4_wp512"]
@@ -262,6 +262,20 @@ tracks/8/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath(".")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"install_bomb"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_6c5d2"]
@@ -562,6 +576,8 @@ animation = &"idle"
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_6c5d2"]
 
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_n0eik"]
+
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_6yrge"]
 
 [sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_2lvas"]
@@ -593,12 +609,14 @@ nodes/Animation/position = Vector2(-1045.2078, 75.74721)
 "nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_n0eik")
 "nodes/Animation 3/position" = Vector2(-568.69006, 395.4979)
 "nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_namuf")
-"nodes/Animation 4/position" = Vector2(-380, 540)
-node_connections = [&"output", 0, &"Transition", &"Transition", 0, &"TimeScale", &"Transition", 1, &"Animation 3", &"Transition", 2, &"Animation 4", &"TimeScale", 0, &"Blend2", &"Blend2", 0, &"Animation", &"Blend2", 1, &"Animation 2"]
+"nodes/Animation 4/position" = Vector2(-520, 600)
+"nodes/TimeScale 2/node" = SubResource("AnimationNodeTimeScale_n0eik")
+"nodes/TimeScale 2/position" = Vector2(-133.54153, 427.65173)
+node_connections = [&"output", 0, &"Transition", &"Transition", 0, &"TimeScale", &"Transition", 1, &"Animation 3", &"Transition", 2, &"TimeScale 2", &"TimeScale", 0, &"Blend2", &"Blend2", 0, &"Animation", &"Blend2", 1, &"Animation 2", &"TimeScale 2", 0, &"Animation 4"]
 
-[node name="Bomber" type="Node2D" unique_id=445652816]
-script = ExtResource("1_a4kg6")
-metadata/_custom_type_script = "uid://d20cke7qmxenx"
+[node name="Bomber" type="Node2D" unique_id=730277795]
+script = ExtResource("1_wp512")
+metadata/_custom_type_script = "uid://b8ssb5mxdwjnd"
 
 [node name="N" type="Node2D" parent="." unique_id=53947132]
 position = Vector2(-2, -21)
@@ -612,7 +630,7 @@ position = Vector2(26, 6)
 rotation = 0.201678
 texture = SubResource("AtlasTexture_n0eik")
 
-[node name="DottedCircle2" parent="." unique_id=1701192853 instance=ExtResource("3_a664e")]
+[node name="DottedCircle" parent="." unique_id=1701192853 instance=ExtResource("3_a664e")]
 z_index = -1
 scale = Vector2(0.32563612, 0.3277523)
 
@@ -622,11 +640,12 @@ libraries/ = SubResource("AnimationLibrary_6c5d2")
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=49619193]
 tree_root = SubResource("AnimationNodeBlendTree_wp512")
 anim_player = NodePath("../AnimationPlayer")
-parameters/Transition/current_state = "die"
+parameters/Transition/current_state = "idle"
 parameters/Transition/transition_request = ""
-parameters/Transition/current_index = 2
+parameters/Transition/current_index = 0
 parameters/TimeScale/scale = 2.0
 parameters/Blend2/blend_amount = 1.0
+"parameters/TimeScale 2/scale" = 2.0
 
 [node name="Target" type="Marker2D" parent="." unique_id=531668205]
 script = ExtResource("4_wp512")
@@ -635,6 +654,7 @@ metadata/_custom_type_script = "uid://blcxnk1vucsea"
 [node name="TurnAction" type="Node2D" parent="." unique_id=106641761]
 script = ExtResource("5_n0eik")
 
-[node name="DragCmp" type="Area2D" parent="." unique_id=1062675475]
+[node name="DragCmp" type="Area2D" parent="." unique_id=1062675475 node_paths=PackedStringArray("target_follow")]
 script = ExtResource("6_namuf")
+target_follow = NodePath("../Target")
 metadata/_custom_type_script = "uid://b6uisn434b825"
