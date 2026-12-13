@@ -30,6 +30,10 @@ var data: Dictionary[Vector2i, FieldEntry] = {}
 
 
 func _ready() -> void:
+	clear()
+	TurnSys.real_game_over.connect(clear)
+
+func clear():
 	ground_lyr.clear()
 	occupy_hint_lyr.clear()
 	attack_hint_lyr.clear()

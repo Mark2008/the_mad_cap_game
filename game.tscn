@@ -62,6 +62,7 @@ metadata/_custom_type_script = "uid://btunixvgwcj12"
 
 [node name="HUD" parent="." unique_id=1446129431 instance=ExtResource("4_lc2xo")]
 unique_name_in_owner = true
+process_mode = 3
 process_priority = -10
 
 [node name="ObjectSpawner" type="Node" parent="." unique_id=1436536492 node_paths=PackedStringArray("target")]

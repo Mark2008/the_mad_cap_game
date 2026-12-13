@@ -29,6 +29,10 @@ signal foe_spawn_forreal
 signal hud_update_wave
 signal range_update
 
+signal startup_main_scene
+signal game_over
+signal real_game_over
+
 var actors: Dictionary[Node, bool] = {}
 
 var wave := 0
@@ -41,9 +45,10 @@ func _ready() -> void:
 
 func game_loop():
 	phase = Phase.Other
+	startup_main_scene.emit()
 	initial_setting.emit()
 
-	while true:
+	while phase != Phase.Dead:
 		phase = Phase.Other
 		range_update.emit()
 		foe_plan.emit()
@@ -53,6 +58,8 @@ func game_loop():
 
 		phase = Phase.User
 		await topnii_end
+		if phase == Phase.Dead:
+			break
 
 		phase = Phase.Run
 		wave += 1
@@ -64,6 +71,8 @@ func game_loop():
 
 		if not actors.is_empty(): # dont need condition future
 			await _end_turn_internal
+			if phase == Phase.Dead:
+				break
 		running = false
 		end_turn.emit()
 		phase = Phase.Other
@@ -83,7 +92,7 @@ func end_actor(n: Node):
 			_end_turn_internal.emit()
 
 func is_running():
-	return running
+	return phase == Phase.Run
 
 func _put(s: String):
 	## for debug
@@ -91,3 +100,13 @@ func _put(s: String):
 
 func get_phase() -> Phase:
 	return phase
+
+func game_over_f():
+	phase = Phase.Dead
+	game_over.emit()
+
+	Setting.last = wave
+	Setting.high = max(wave, Setting.high)
+
+func game_over_real_real():
+	get_tree().reload_current_scene()

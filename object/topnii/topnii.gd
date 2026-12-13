@@ -13,6 +13,8 @@ signal _countdown_end_internal
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var meta_ply: AnimationPlayer = $MetaPly
 
+@onready var view: Sprite2D = $View
+
 var trans_state := 0
 var last_rot_y := 0.0
 
@@ -41,7 +43,18 @@ func _process(delta: float) -> void:
 
 
 func damage(_d: int):
-	print(self, '게임터져야함')
+	TurnSys.game_over_f()
+
+	var tween := create_tween()
+	tween.tween_property(
+		view.material,
+		"shader_parameter/a",
+		1.0,
+		0.6,
+	)
+	await tween.finished
+	TurnSys.game_over_real_real()
+	Engine.time_scale = 1.0
 
 func next_cycle():
 	var tween := create_tween()

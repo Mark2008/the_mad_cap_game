@@ -6,6 +6,19 @@ var allies: Array[Ally] = []
 var foes: Array[Foe] = []
 
 
+func _ready() -> void:
+	TurnSys.real_game_over.connect(
+		func():
+			for n in allies:
+				n.queue_free()
+			for n in foes:
+				n.queue_free()
+			topnii.queue_free()
+
+			allies.clear()
+			foes.clear()
+	)
+
 # topnii
 
 func assign_topnii(n: Topnii):

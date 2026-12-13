@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bldt2v4e8553m" path="res://asset/topnii.blend" id="1_3ybdx"]
 [ext_resource type="Script" uid="uid://b1fdnlaetek68" path="res://object/topnii/topnii.gd" id="1_ldewx"]
 [ext_resource type="Shader" uid="uid://dfnyhk8l72dkl" path="res://object/topnii/3d_outline.gdshader" id="2_ldewx"]
+[ext_resource type="Shader" uid="uid://xwsxsna4o66" path="res://misc/gethit.gdshader" id="4_11338"]
 [ext_resource type="Script" uid="uid://blcxnk1vucsea" path="res://misc/target_follow.gd" id="4_d2dpk"]
 [ext_resource type="Script" uid="uid://beqblbrohqk4p" path="res://object/topnii/drag_cmp_topnii.gd" id="4_hwdh2"]
 [ext_resource type="FontFile" uid="uid://dvf2upidadgf3" path="res://asset/font/Montserrat-Black.ttf" id="6_hwdh2"]
@@ -16,6 +17,11 @@ shader_parameter/outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_0ctre"]
 size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rvswv"]
+resource_local_to_scene = true
+shader = ExtResource("4_11338")
+shader_parameter/a = 0.0
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_0ctre"]
 viewport_path = NodePath("SubViewport")
@@ -335,6 +341,7 @@ material_override = SubResource("ShaderMaterial_fxc4e")
 mesh = SubResource("QuadMesh_0ctre")
 
 [node name="View" type="Sprite2D" parent="." unique_id=417582813]
+material = SubResource("ShaderMaterial_rvswv")
 scale = Vector2(0.27147803, 0.27147803)
 texture = SubResource("ViewportTexture_0ctre")
 
