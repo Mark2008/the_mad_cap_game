@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://xwsxsna4o66" path="res://misc/gethit.gdshader" id="2_71q8b"]
 [ext_resource type="Script" uid="uid://dchimdx2dds0s" path="res://object/hp.gd" id="2_hymqa"]
 [ext_resource type="Script" uid="uid://rosgp2ot7s34" path="res://object/foe/alfa/turn_action_foe.gd" id="3_mxs4x"]
+[ext_resource type="PackedScene" uid="uid://lh50xn5ax0r3" path="res://object/hp_bar.tscn" id="6_r52jy"]
 
 [sub_resource type="Resource" id="Resource_nmhfp"]
 resource_local_to_scene = true
@@ -330,3 +331,6 @@ parameters/Transition/transition_request = ""
 parameters/Transition/current_index = 0
 parameters/TimeSeek/seek_request = -1.0
 "parameters/TimeScale 2/scale" = 3.299999999999997
+
+[node name="HpBar" parent="." unique_id=2122575553 node_paths=PackedStringArray("foe") instance=ExtResource("6_r52jy")]
+foe = NodePath("..")
