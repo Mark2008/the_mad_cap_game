@@ -29,8 +29,9 @@ metadata/_custom_type_script = "uid://cclk5dab20uvp"
 [node name="Field" parent="." unique_id=281622543 instance=ExtResource("5_ryrav")]
 unique_name_in_owner = true
 
-[node name="RangeMarker" type="Node2D" parent="Field" unique_id=1462202781]
+[node name="RangeMarker" type="Node2D" parent="Field" unique_id=364860842]
 script = ExtResource("4_80cx4")
+metadata/_custom_type_script = "uid://7g4soui5a0p8"
 
 [node name="TopniiRange" type="Line2D" parent="Field/RangeMarker" unique_id=1421343294]
 scale = Vector2(2, 2)

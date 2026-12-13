@@ -32,7 +32,22 @@ const dd := [
 ]
 
 func apply_range(off: Vector2i, r: int):
-	points = make_range(off, r)
+	var tween := create_tween()
+	var points_start = points
+	var points_end = make_range(off, r)
+	if len(points_start) == len(points_end):
+		tween.tween_method(
+			func (v: float):
+				points = range(len(points_start)).map(
+					func(i: int):
+						return points_start[i].lerp(points_end[i], v)
+				),
+			0.0,
+			1.0,
+			0.2,
+		).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	else:
+		points = points_end
 
 func make_range(off: Vector2i, r: int) -> Array[Vector2]:
 	var a := Field.offset_to_axial(off)
