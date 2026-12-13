@@ -1,12 +1,17 @@
 extends Node
 class_name ObjectSpawnPlanner
 
-
+@export var recipe: Array[PlanShagal]
 @export var spawner: ObjectSpawner
 @onready var field: Field = %Field
 
 func _ready() -> void:
 	assert(spawner)
+
+	assert(recipe)
+	for r in recipe:
+		for aaa in r.p:
+			assert(("foe_" + aaa) in spawner.scenes.keys())
 
 	TurnSys.initial_setting.connect(base_spawn)
 	TurnSys.foe_spawn.connect(plan_spawn)
@@ -27,11 +32,16 @@ func plan_spawn():
 
 	## TODO: change strategy
 
-	var to_spawn: Array[StringName] = [
-		# "alfa",
-		# "bravo",
-		"charlie",
-	]
+	var to_spawn: Array[StringName] = []
+	if len(recipe) <= TurnSys.wave:
+		to_spawn = [
+			"alfa",
+			"bravo",
+			"charlie",
+		]
+	else:
+		to_spawn = recipe[TurnSys.wave].p
+
 
 	if to_spawn.is_empty():
 		return

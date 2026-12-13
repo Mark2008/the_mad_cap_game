@@ -16,8 +16,23 @@
 [ext_resource type="Script" uid="uid://xmy0csfkw0r5" path="res://object/ally/attack_planner.gd" id="12_iotsf"]
 [ext_resource type="PackedScene" uid="uid://b3flxv85fi80" path="res://object/foe/bravo/foe_bravo.tscn" id="14_e8heu"]
 [ext_resource type="PackedScene" uid="uid://becevewqp0g07" path="res://object/foe/charlie/foe_charlie.tscn" id="15_rvswv"]
+[ext_resource type="Script" uid="uid://ci0566wuekr47" path="res://game/plan_shagal.gd" id="17_boyg6"]
 [ext_resource type="PackedScene" uid="uid://pylq0rte1god" path="res://object/ally/bomber/bomber.tscn" id="17_hb5m1"]
 [ext_resource type="PackedScene" uid="uid://p6vko1lgr3vw" path="res://object/ally/baz/baz.tscn" id="18_x5p1p"]
+
+[sub_resource type="Resource" id="Resource_i44qb"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"alfa"])
+
+[sub_resource type="Resource" id="Resource_e36ub"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"alfa"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_boyg6"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"bravo"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
 
 [node name="Game" type="Node2D" unique_id=1873350024]
 script = ExtResource("1_lc2xo")
@@ -83,6 +98,7 @@ metadata/_custom_type_script = "uid://dc3d166qjbt62"
 
 [node name="ObjectSpawnPlanner" type="Node" parent="ObjectSpawner" unique_id=1215766171 node_paths=PackedStringArray("spawner")]
 script = ExtResource("9_vef74")
+recipe = Array[ExtResource("17_boyg6")]([SubResource("Resource_i44qb"), SubResource("Resource_e36ub"), SubResource("Resource_boyg6")])
 spawner = NodePath("..")
 metadata/_custom_type_script = "uid://jmy4858tjjyo"
 
