@@ -3,7 +3,7 @@ class_name FoeCharlie
 
 @onready var sprite: Node2D = $N
 @onready var tree: AnimationTree = $AnimationTree
-
+@onready var action: TurnActionFoe = $TurnActionFoe
 
 func _damage_fx():
 	sprite.material['shader_parameter/a'] = 1.0

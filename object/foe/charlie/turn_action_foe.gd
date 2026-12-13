@@ -11,6 +11,12 @@ var atk_type := 0
 func _setup():
 	make_occupy()
 
+	# parent.killed.connect(
+	# 	func():
+	# 		print('뒤졋고', self)
+	# 		queue_free()
+	# )
+
 func _on_plan():
 	var target: FObj = closest_ally()
 	if not target:
