@@ -105,8 +105,8 @@ func global_to_offset(v: Vector2) -> Vector2i:
 func offset_to_global(v: Vector2i) -> Vector2:
 	return ground_lyr.to_global(ground_lyr.map_to_local(v))
 
-func get_tile_size() -> Vector2i:
-	return ground_lyr.tile_set.tile_size
+func get_tile_size() -> Vector2:
+	return ground_lyr.tile_set.tile_size as Vector2 * scale
 
 func snap(v: Vector2) -> Vector2:
 	var s := global_to_offset(v)

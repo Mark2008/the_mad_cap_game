@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bisiyg204lpfw" path="res://object/foe/foe_list.gd" id="10_hve3p"]
 [ext_resource type="PackedScene" uid="uid://dlh1sdd3is02w" path="res://object/ally/bomber/bomber_drop.tscn" id="11_215e1"]
 [ext_resource type="Script" uid="uid://xmy0csfkw0r5" path="res://object/ally/attack_planner.gd" id="12_iotsf"]
+[ext_resource type="Script" uid="uid://u1v6b55iu4ya" path="res://misc/range_line.gd" id="15_7sc4i"]
 [ext_resource type="PackedScene" uid="uid://pylq0rte1god" path="res://object/ally/bomber/bomber.tscn" id="17_hb5m1"]
 [ext_resource type="PackedScene" uid="uid://p6vko1lgr3vw" path="res://object/ally/baz/baz.tscn" id="18_x5p1p"]
 
@@ -57,3 +58,8 @@ script = ExtResource("10_hve3p")
 unique_name_in_owner = true
 script = ExtResource("12_iotsf")
 metadata/_custom_type_script = "uid://xmy0csfkw0r5"
+
+[node name="RangeLine" type="Line2D" parent="." unique_id=72714040]
+width = 3.0
+default_color = Color(0.36078432, 0.28627452, 0.20392157, 1)
+script = ExtResource("15_7sc4i")
