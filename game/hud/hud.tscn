@@ -9,6 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://br6iii38s23md" path="res://game/hud/card_texture/baz.tres" id="7_g2385"]
 [ext_resource type="Texture2D" uid="uid://brg6iu20tgtvs" path="res://game/hud/card_texture/bomber.tres" id="8_xv2an"]
 [ext_resource type="Texture2D" uid="uid://bqqmerefuk87i" path="res://game/hud/card_texture/suriken.tres" id="9_aivx6"]
+[ext_resource type="Texture2D" uid="uid://d0xcbigmhckxs" path="res://asset/logo_funky.svg" id="10_1g6x1"]
+[ext_resource type="Script" uid="uid://dwparmky0ewox" path="res://game/hud/main_menu.gd" id="10_i44qb"]
+[ext_resource type="Shader" uid="uid://cw21t42jgbbew" path="res://misc/blur_adv.gdshader" id="11_2hx6d"]
+[ext_resource type="Texture2D" uid="uid://dmh4nxwwjbnjw" path="res://icon.svg" id="11_p3cut"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_n4st5"]
 font = ExtResource("2_1g6x1")
@@ -42,6 +46,209 @@ region = Rect2(150, 0, 150, 150)
 [sub_resource type="LabelSettings" id="LabelSettings_80cx4"]
 font = ExtResource("2_1g6x1")
 font_size = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_0ctre"]
+font = ExtResource("2_1g6x1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2hx6d"]
+shader = ExtResource("11_2hx6d")
+shader_parameter/blur_amount = 5.5430002632925
+
+[sub_resource type="Animation" id="Animation_2hx6d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:material:shader_parameter/blur_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [5.5430002632925]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer/TextureRect:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer/Label:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VBoxContainer/TextureRect:offset_transform_position_ratio")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_i44qb"]
+resource_name = "clear"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:material:shader_parameter/blur_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(2.732081, 0.25881597),
+"update": 0,
+"values": [5.5430002632925, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(2.732081, 0.23325826),
+"update": 0,
+"values": [Vector2(1.5, 1.5), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer/TextureRect:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer/Label:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.23333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VBoxContainer/TextureRect:offset_transform_position_ratio")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.23333333),
+"transitions": PackedFloat32Array(4.287094, 0.22531293),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-1, -1)]
+}
+
+[sub_resource type="Animation" id="Animation_kybga"]
+resource_name = "start"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:material:shader_parameter/blur_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(0.25881597, 1),
+"update": 0,
+"values": [0.0, 5.5430002632925]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:offset_transform_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(0.23325826, 0.37892917),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.5, 1.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VBoxContainer/TextureRect:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VBoxContainer/Label:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.5, 0.93333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VBoxContainer/TextureRect:offset_transform_position_ratio")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.23333333, 0.6),
+"transitions": PackedFloat32Array(0.22531293, 1),
+"update": 0,
+"values": [Vector2(-1, -1), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g2385"]
+_data = {
+&"RESET": SubResource("Animation_2hx6d"),
+&"clear": SubResource("Animation_i44qb"),
+&"start": SubResource("Animation_kybga")
+}
 
 [node name="HUD" type="CanvasLayer" unique_id=1446129431]
 process_priority = 5
@@ -147,3 +354,87 @@ layout_mode = 2
 size_flags_horizontal = 0
 text = "123"
 label_settings = SubResource("LabelSettings_80cx4")
+
+[node name="MainMenu" type="Control" parent="." unique_id=926270637]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_i44qb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu" unique_id=1803244965]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -75.0
+offset_right = 75.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MainMenu/VBoxContainer" unique_id=2001955699]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+texture = ExtResource("10_1g6x1")
+expand_mode = 5
+
+[node name="Last" type="Label" parent="MainMenu/VBoxContainer" unique_id=1307363113]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "LAST: Wave N"
+label_settings = SubResource("LabelSettings_0ctre")
+horizontal_alignment = 1
+
+[node name="High" type="Label" parent="MainMenu/VBoxContainer" unique_id=655571892]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "HIGH: Wave N"
+label_settings = SubResource("LabelSettings_0ctre")
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="MainMenu/VBoxContainer" unique_id=1369287462]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "click anywhere to start"
+label_settings = SubResource("LabelSettings_0ctre")
+horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MainMenu" unique_id=1293863704]
+z_index = -1
+material = SubResource("ShaderMaterial_2hx6d")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -342.0
+offset_top = -367.00003
+offset_right = -214.0
+offset_bottom = -239.00003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5.3588386, 5.715573)
+offset_transform_enabled = true
+texture = ExtResource("11_p3cut")
+stretch_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MainMenu" unique_id=962540405]
+libraries/ = SubResource("AnimationLibrary_g2385")
+autoplay = &"start"

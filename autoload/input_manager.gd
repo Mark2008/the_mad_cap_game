@@ -3,6 +3,9 @@ extends Node
 
 var inputs: Dictionary[StringName, bool] = {}
 
+func _ready() -> void:
+	process_priority = -99999
+
 func _process(_delta) -> void:
 	reset()
 

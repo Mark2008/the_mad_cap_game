@@ -2,12 +2,13 @@
 extends Node
 
 enum Phase {
+	Dead,
 	User,
 	Run,
 	Other,
 }
 
-var phase := Phase.Other
+var phase := Phase.Dead
 
 signal initial_setting
 
@@ -34,10 +35,12 @@ var wave := 0
 var running := false
 
 func _ready() -> void:
-	await get_tree().process_frame
-	game_loop()
+	process_priority = -99999
+# 	await get_tree().process_frame
+# 	game_loop()
 
 func game_loop():
+	phase = Phase.Other
 	initial_setting.emit()
 
 	while true:
