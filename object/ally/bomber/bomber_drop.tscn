@@ -9,6 +9,7 @@ region = Rect2(300, 150, 150, 150)
 
 [node name="BomberDrop" type="Node2D" unique_id=442112249]
 script = ExtResource("1_jerux")
+damage = 3
 metadata/_custom_type_script = "uid://mbcuac3iltp"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=646285651]

@@ -18,8 +18,8 @@ func _on_plan():
 	if not target:
 		target = list.get_topnii()
 
-	if false:
-	# if randf() < 0.7:
+	# if false:
+	if randf() < 0.7:
 		atk_type = 0
 
 		auto_attack_maker([target.get_axial()], HINT_PROJECTILE)

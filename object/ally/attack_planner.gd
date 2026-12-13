@@ -18,8 +18,10 @@ func plan():
 
 func plan_each(ally: Ally):
 	var foes := foes_order_closest(ally.get_axial())
-	var target := foes[0] # 정렬을왜한거야 ㅋ
-	atks[ally] = target
+	if foes.is_empty():
+		atks[ally] = null
+	else:
+		atks[ally] = foes[0] # 정렬을왜한거야 ㅋ
 
 
 func foes_order_closest(a: Vector2i) -> Array[Foe]:

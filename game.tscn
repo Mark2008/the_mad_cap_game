@@ -22,7 +22,6 @@
 
 [sub_resource type="Resource" id="Resource_i44qb"]
 script = ExtResource("17_boyg6")
-p = Array[StringName]([&"alfa"])
 
 [sub_resource type="Resource" id="Resource_e36ub"]
 script = ExtResource("17_boyg6")
@@ -31,7 +30,92 @@ metadata/_custom_type_script = "uid://ci0566wuekr47"
 
 [sub_resource type="Resource" id="Resource_boyg6"]
 script = ExtResource("17_boyg6")
+p = Array[StringName]([&"alfa"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_qhcbd"]
+script = ExtResource("17_boyg6")
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_f1jbl"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"alfa", &"alfa", &"alfa"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_vaj68"]
+script = ExtResource("17_boyg6")
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_x5p1p"]
+script = ExtResource("17_boyg6")
 p = Array[StringName]([&"bravo"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_i2p71"]
+script = ExtResource("17_boyg6")
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_xa8c5"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"alfa", &"alfa"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_5b14r"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"alfa", &"bravo"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_bnpwn"]
+script = ExtResource("17_boyg6")
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_36jdj"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"alfa", &"alfa", &"alfa", &"alfa", &"alfa"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_hb5m1"]
+script = ExtResource("17_boyg6")
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_xfvwf"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"alfa", &"bravo"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_dhpj7"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"alfa"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_7knny"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"charlie", &"alfa"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_082n1"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"alfa", &"alfa", &"bravo"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_xex6t"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"charlie", &"charlie", &"charlie"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_aa0lp"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"alfa", &"alfa", &"alfa", &"alfa", &"bravo"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_iu0sx"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"bravo", &"bravo", &"charlie"])
+metadata/_custom_type_script = "uid://ci0566wuekr47"
+
+[sub_resource type="Resource" id="Resource_4v2jo"]
+script = ExtResource("17_boyg6")
+p = Array[StringName]([&"charlie", &"charlie", &"charlie", &"alfa", &"alfa"])
 metadata/_custom_type_script = "uid://ci0566wuekr47"
 
 [node name="Game" type="Node2D" unique_id=1873350024]
@@ -98,7 +182,7 @@ metadata/_custom_type_script = "uid://dc3d166qjbt62"
 
 [node name="ObjectSpawnPlanner" type="Node" parent="ObjectSpawner" unique_id=1215766171 node_paths=PackedStringArray("spawner")]
 script = ExtResource("9_vef74")
-recipe = Array[ExtResource("17_boyg6")]([SubResource("Resource_i44qb"), SubResource("Resource_e36ub"), SubResource("Resource_boyg6")])
+recipe = Array[ExtResource("17_boyg6")]([SubResource("Resource_i44qb"), SubResource("Resource_e36ub"), SubResource("Resource_boyg6"), SubResource("Resource_qhcbd"), SubResource("Resource_f1jbl"), SubResource("Resource_vaj68"), SubResource("Resource_x5p1p"), SubResource("Resource_i2p71"), SubResource("Resource_xa8c5"), SubResource("Resource_5b14r"), SubResource("Resource_bnpwn"), SubResource("Resource_36jdj"), SubResource("Resource_hb5m1"), SubResource("Resource_xfvwf"), SubResource("Resource_dhpj7"), SubResource("Resource_7knny"), SubResource("Resource_082n1"), SubResource("Resource_xex6t"), SubResource("Resource_aa0lp"), SubResource("Resource_iu0sx"), SubResource("Resource_4v2jo")])
 spawner = NodePath("..")
 metadata/_custom_type_script = "uid://jmy4858tjjyo"
 

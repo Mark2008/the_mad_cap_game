@@ -27,7 +27,7 @@ func _die_fx():
 func throw_suriken():
 	var n: Projectile = PROJ.instantiate()
 	var target := plan.query(self)
-	game.add_child(n)
-	await n.launch(global_position, target)
-
+	if target and is_instance_valid(target) and not target.is_queued_for_deletion():
+		game.add_child(n)
+		await n.launch(global_position, target)
 	throw_suriken_end.emit()

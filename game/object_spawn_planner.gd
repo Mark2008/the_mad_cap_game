@@ -38,7 +38,7 @@ func plan_spawn():
 			"alfa",
 			"bravo",
 			"charlie",
-		]
+		] * floor(float(TurnSys.wave) / 30)
 	else:
 		to_spawn = recipe[TurnSys.wave].p
 
