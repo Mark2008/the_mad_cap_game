@@ -180,3 +180,9 @@ func remove_occupy():
 	e.occupy = FieldEntry.Occupy.Blank
 	e.node = null
 	field.update(o)
+
+func tree_wait(tree: AnimationTree, anim_key: StringName):
+	while true:
+		var finished = await tree.animation_finished
+		if finished == anim_key:
+			return

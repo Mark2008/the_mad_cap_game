@@ -28,7 +28,8 @@ func plan_spawn():
 	## TODO: change strategy
 
 	var to_spawn: Array[StringName] = [
-		"alfa",
+		# "alfa",
+		"bravo",
 	]
 
 	if to_spawn.is_empty():

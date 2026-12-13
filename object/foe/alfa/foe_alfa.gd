@@ -1,4 +1,5 @@
 extends Foe
+class_name FoeAlfa
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var tree: AnimationTree = $AnimationTree

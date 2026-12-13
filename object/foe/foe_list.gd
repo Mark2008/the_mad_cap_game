@@ -49,3 +49,10 @@ func get_fobj_shagal(o: Vector2i) -> Array[FObj]:
 	if topnii.get_offset() == o:
 		res.append(topnii)
 	return res
+
+func get_ally_shagal(o: Vector2i) -> Array[Ally]:
+	var res: Array[Ally] = []
+	for al in allies:
+		if al.get_offset() == o:
+			res.append(al)
+	return res
