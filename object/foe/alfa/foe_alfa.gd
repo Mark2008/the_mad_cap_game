@@ -19,5 +19,4 @@ func _damage_fx():
 
 func _die_fx():
 	tree['parameters/Transition/transition_request'] = 'die'
-
-	await get_tree().create_timer(1.0).timeout
+	tree_wait(tree, 'die')

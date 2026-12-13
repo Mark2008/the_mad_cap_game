@@ -43,3 +43,9 @@ func _damage_fx():
 func damage(d: int):
 	hp.damage(d)
 	_damage_fx()
+
+func tree_wait(tree: AnimationTree, anim_key: StringName):
+	while true:
+		var finished = await tree.animation_finished
+		if finished == anim_key:
+			return

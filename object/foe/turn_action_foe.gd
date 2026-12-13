@@ -98,8 +98,10 @@ func random_pursue_dir_ally_or_topnii() -> Vector2i:
 	return random_pursue_dir(axi)
 
 func random_pursue_dir_ally() -> Vector2i:
-	var axi := closest_ally().get_axial()
-	return random_pursue_dir(axi)
+	var ally := closest_ally()
+	if not ally:
+		return random_pursue_dir(list.get_topnii().get_axial())
+	return random_pursue_dir(ally.get_axial())
 
 func closest_ally() -> Ally:
 	if list.get_allies().is_empty():

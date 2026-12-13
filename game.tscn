@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://dlh1sdd3is02w" path="res://object/ally/bomber/bomber_drop.tscn" id="11_215e1"]
 [ext_resource type="Script" uid="uid://xmy0csfkw0r5" path="res://object/ally/attack_planner.gd" id="12_iotsf"]
 [ext_resource type="PackedScene" uid="uid://b3flxv85fi80" path="res://object/foe/bravo/foe_bravo.tscn" id="14_e8heu"]
+[ext_resource type="PackedScene" uid="uid://becevewqp0g07" path="res://object/foe/charlie/foe_charlie.tscn" id="15_rvswv"]
 [ext_resource type="PackedScene" uid="uid://pylq0rte1god" path="res://object/ally/bomber/bomber.tscn" id="17_hb5m1"]
 [ext_resource type="PackedScene" uid="uid://p6vko1lgr3vw" path="res://object/ally/baz/baz.tscn" id="18_x5p1p"]
 
@@ -72,6 +73,7 @@ scenes = Dictionary[StringName, PackedScene]({
 &"bomber_drop": ExtResource("11_215e1"),
 &"foe_alfa": ExtResource("8_j5wjh"),
 &"foe_bravo": ExtResource("14_e8heu"),
+&"foe_charlie": ExtResource("15_rvswv"),
 &"topnii": ExtResource("7_eow3j")
 })
 target = NodePath("..")

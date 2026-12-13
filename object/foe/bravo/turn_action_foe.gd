@@ -15,7 +15,7 @@ func _on_plan():
 
 	if randf() < 0.7:
 		plan_num = 0
-		dir = random_pursue_dir_ally_or_topnii()
+		dir = random_pursue_dir_topnii()
 
 		for i in range(10):
 			pos.append(Vector2i(a + dir * i))

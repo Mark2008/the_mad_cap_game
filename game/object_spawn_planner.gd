@@ -29,7 +29,8 @@ func plan_spawn():
 
 	var to_spawn: Array[StringName] = [
 		# "alfa",
-		"bravo",
+		# "bravo",
+		"charlie",
 	]
 
 	if to_spawn.is_empty():
